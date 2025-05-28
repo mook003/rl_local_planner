@@ -29,8 +29,8 @@ docker compose exec terminal bash
 
 Inside there, you have to build the project manually:
 ```bash
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 colcon build
 source install/setup.bash
-ros2 launch overlord100 sim.launch.py
+ros2 launch yahboom_rosmaster_bringup rosmaster_x3_navigation_launch.py
 ```
