@@ -1,0 +1,59 @@
+x-common: &common-setup
+  image: fabook/rl_local_planner:latest
+  network_mode: host
+  privileged: true
+  volumes: 
+    - ${HOME}/.Xauthority:/home/mobile/.Xauthority:rw
+    - .:/home/ws/src:rw
+    - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    - /dev/dri:/dev/dri:rw
+
+  environment:
+    - "DISPLAY"
+    - "QT_X11_NO_MITSHM=1"
+  ports:
+    - "9090:9090"
+  entrypoint: >
+    bash -c "
+    source /opt/ros/jazzy/setup.bash && /bin/bash
+    "
+
+services:
+  terminal:
+    <<: *common-setup
+    stdin_open: true  # docker run -i
+    tty: true        # docker run -t
+    working_dir: /home/ws
+    command: []
+
+  simulator:
+    <<: *common-setup
+    # TODO
+    working_dir: /home/ws/src
+    stdin_open: true  # docker run -i
+    tty: true        # docker run -t
+    entrypoint: >
+      bash -c "
+        echo 'Starting' &&
+        cd /home/ws &&
+        source /opt/ros/jazzy/setup.bash &&
+        colcon build &&
+        source install/setup.bash &&
+        ros2 launch yahboom_rosmaster_bringup rosmaster_x3_navigation_launch.py
+      "
+
+  rviz:
+    <<: *common-setup
+    # TODO
+    working_dir: /home/ws/src
+    stdin_open: true  # docker run -i
+    tty: true        # docker run -t
+    entrypoint: >
+      bash -c "
+        echo 'Starting' &&
+        cd /home/ws &&
+        source /opt/ros/jazzy/setup.bash &&
+        colcon build &&
+        source install/setup.bash &&
+        ros2 launch yahboom_rosmaster_x3 display.launch.py
+      "
