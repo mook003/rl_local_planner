@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.5)
-project(dwb_plugins)
+project(fb_plugins)
 
 find_package(ament_cmake REQUIRED)
 find_package(nav2_common REQUIRED)

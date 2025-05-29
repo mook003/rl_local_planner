@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.5)
-project(dwb_msgs)
+project(fb_msgs)
 
 find_package(builtin_interfaces REQUIRED)
 find_package(geometry_msgs REQUIRED)
