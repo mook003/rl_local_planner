@@ -39,7 +39,7 @@
 #include "pluginlib/class_list_macros.hpp"
 #include "nav_2d_utils/parameters.hpp"
 
-namespace dwb_critics
+namespace fb_critics
 {
 
 void PathAlignCritic::onInit()
@@ -90,6 +90,6 @@ double PathAlignCritic::scorePose(const geometry_msgs::msg::Pose2D & pose)
   return PathDistCritic::scorePose(getForwardPose(pose, forward_point_distance_));
 }
 
-}  // namespace dwb_critics
+}  // namespace fb_critics
 
-PLUGINLIB_EXPORT_CLASS(dwb_critics::PathAlignCritic, dwb_core::TrajectoryCritic)
+PLUGINLIB_EXPORT_CLASS(fb_critics::PathAlignCritic, dwb_core::TrajectoryCritic)

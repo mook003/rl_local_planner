@@ -41,17 +41,17 @@
 #include "dwb_critics/obstacle_footprint.hpp"
 #include "dwb_core/exceptions.hpp"
 
-class OpenObstacleFootprintCritic : public dwb_critics::ObstacleFootprintCritic
+class OpenObstacleFootprintCritic : public fb_critics::ObstacleFootprintCritic
 {
 public:
   double pointCost(int x, int y)
   {
-    return dwb_critics::ObstacleFootprintCritic::pointCost(x, y);
+    return fb_critics::ObstacleFootprintCritic::pointCost(x, y);
   }
 
   double lineCost(int x0, int x1, int y0, int y1)
   {
-    return dwb_critics::ObstacleFootprintCritic::lineCost(x0, x1, y0, y1);
+    return fb_critics::ObstacleFootprintCritic::lineCost(x0, x1, y0, y1);
   }
 };
 
@@ -103,7 +103,7 @@ TEST(ObstacleFootprint, GetOrientedFootprint)
   std::vector<geometry_msgs::msg::Point> footprint_after;
   geometry_msgs::msg::Pose2D pose;
   pose.theta = theta;
-  footprint_after = dwb_critics::getOrientedFootprint(pose, footprint_before);
+  footprint_after = fb_critics::getOrientedFootprint(pose, footprint_before);
 
   for (uint i = 0; i < footprint_before.size(); i++) {
     ASSERT_EQ(rotate_origin(footprint_before[i], theta), footprint_after[i]);
@@ -111,7 +111,7 @@ TEST(ObstacleFootprint, GetOrientedFootprint)
 
   theta = 5.123;
   pose.theta = theta;
-  footprint_after = dwb_critics::getOrientedFootprint(pose, footprint_before);
+  footprint_after = fb_critics::getOrientedFootprint(pose, footprint_before);
 
   for (unsigned int i = 0; i < footprint_before.size(); i++) {
     ASSERT_EQ(rotate_origin(footprint_before[i], theta), footprint_after[i]);
@@ -120,8 +120,8 @@ TEST(ObstacleFootprint, GetOrientedFootprint)
 
 TEST(ObstacleFootprint, Prepare)
 {
-  std::shared_ptr<dwb_critics::ObstacleFootprintCritic> critic =
-    std::make_shared<dwb_critics::ObstacleFootprintCritic>();
+  std::shared_ptr<fb_critics::ObstacleFootprintCritic> critic =
+    std::make_shared<fb_critics::ObstacleFootprintCritic>();
 
   auto node = nav2_util::LifecycleNode::make_shared("costmap_tester");
 

@@ -53,7 +53,7 @@ static constexpr double default_theta_scale = 10.0;
 
 TEST(PreferForward, StartNode)
 {
-  auto critic = std::make_shared<dwb_critics::PreferForwardCritic>();
+  auto critic = std::make_shared<fb_critics::PreferForwardCritic>();
   auto costmap_ros = std::make_shared<nav2_costmap_2d::Costmap2DROS>("test_global_costmap");
   auto node = nav2_util::LifecycleNode::make_shared("costmap_tester");
   node->configure();
@@ -72,7 +72,7 @@ TEST(PreferForward, StartNode)
 
 TEST(PreferForward, NegativeVelocityX)
 {
-  auto critic = std::make_shared<dwb_critics::PreferForwardCritic>();
+  auto critic = std::make_shared<fb_critics::PreferForwardCritic>();
   dwb_msgs::msg::Trajectory2D trajectory;
 
   // score must be equal to the penalty (1.0) for any negative x velocity
@@ -94,7 +94,7 @@ TEST(PreferForward, NegativeVelocityX)
 
 TEST(PreferForward, Strafe)
 {
-  auto critic = std::make_shared<dwb_critics::PreferForwardCritic>();
+  auto critic = std::make_shared<fb_critics::PreferForwardCritic>();
   dwb_msgs::msg::Trajectory2D trajectory;
 
   // score must be equal to the penalty (1.0) when x vel is lower than 0.1
@@ -118,7 +118,7 @@ TEST(PreferForward, Strafe)
 
 TEST(PreferForward, Normal)
 {
-  auto critic = std::make_shared<dwb_critics::PreferForwardCritic>();
+  auto critic = std::make_shared<fb_critics::PreferForwardCritic>();
   dwb_msgs::msg::Trajectory2D trajectory;
 
   // score must be equal to the theta * scaling factor (10.0)
@@ -141,7 +141,7 @@ TEST(PreferForward, Normal)
 
 TEST(PreferForward, NoneDefaultValues)
 {
-  auto critic = std::make_shared<dwb_critics::PreferForwardCritic>();
+  auto critic = std::make_shared<fb_critics::PreferForwardCritic>();
   auto costmap_ros = std::make_shared<nav2_costmap_2d::Costmap2DROS>("test_global_costmap");
   auto node = nav2_util::LifecycleNode::make_shared("costmap_tester");
   node->configure();

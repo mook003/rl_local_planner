@@ -38,7 +38,7 @@
 #include <string>
 #include "dwb_core/trajectory_critic.hpp"
 
-namespace dwb_critics
+namespace fb_critics
 {
 
 /**
@@ -62,5 +62,5 @@ private:
   double penalty_, strafe_x_, strafe_theta_, theta_scale_;
 };
 
-}  // namespace dwb_critics
+}  // namespace fb_critics
 #endif  // DWB_CRITICS__PREFER_FORWARD_HPP_

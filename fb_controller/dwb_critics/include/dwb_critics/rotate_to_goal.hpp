@@ -38,7 +38,7 @@
 #include <vector>
 #include "dwb_core/trajectory_critic.hpp"
 
-namespace dwb_critics
+namespace fb_critics
 {
 
 /**
@@ -97,5 +97,5 @@ private:
   double lookahead_time_;
 };
 
-}  // namespace dwb_critics
+}  // namespace fb_critics
 #endif  // DWB_CRITICS__ROTATE_TO_GOAL_HPP_

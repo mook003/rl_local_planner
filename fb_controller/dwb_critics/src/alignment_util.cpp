@@ -38,7 +38,7 @@
 using std::cos;
 using std::sin;
 
-namespace dwb_critics
+namespace fb_critics
 {
 geometry_msgs::msg::Pose2D getForwardPose(const geometry_msgs::msg::Pose2D & pose, double distance)
 {
@@ -48,4 +48,4 @@ geometry_msgs::msg::Pose2D getForwardPose(const geometry_msgs::msg::Pose2D & pos
   forward_pose.theta = pose.theta;
   return forward_pose;
 }
-}  // namespace dwb_critics
+}  // namespace fb_critics

@@ -42,9 +42,9 @@
 #include "dwb_core/exceptions.hpp"
 #include "pluginlib/class_list_macros.hpp"
 
-PLUGINLIB_EXPORT_CLASS(dwb_critics::OscillationCritic, dwb_core::TrajectoryCritic)
+PLUGINLIB_EXPORT_CLASS(fb_critics::OscillationCritic, dwb_core::TrajectoryCritic)
 
-namespace dwb_critics
+namespace fb_critics
 {
 
 
@@ -231,4 +231,4 @@ double OscillationCritic::scoreTrajectory(const dwb_msgs::msg::Trajectory2D & tr
   return 0.0;
 }
 
-}  // namespace dwb_critics
+}  // namespace fb_critics

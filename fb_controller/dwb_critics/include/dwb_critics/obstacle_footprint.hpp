@@ -38,7 +38,7 @@
 #include <vector>
 #include "dwb_critics/base_obstacle.hpp"
 
-namespace dwb_critics
+namespace fb_critics
 {
 typedef std::vector<geometry_msgs::msg::Point> Footprint;
 
@@ -95,6 +95,6 @@ protected:
 
   Footprint footprint_spec_;
 };
-}  // namespace dwb_critics
+}  // namespace fb_critics
 
 #endif  // DWB_CRITICS__OBSTACLE_FOOTPRINT_HPP_

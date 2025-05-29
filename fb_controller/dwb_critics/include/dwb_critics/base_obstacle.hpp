@@ -41,7 +41,7 @@
 
 #include "dwb_core/trajectory_critic.hpp"
 
-namespace dwb_critics
+namespace fb_critics
 {
 /**
  * @class BaseObstacleCritic
@@ -79,6 +79,6 @@ protected:
   nav2_costmap_2d::Costmap2D * costmap_;
   bool sum_scores_;
 };
-}  // namespace dwb_critics
+}  // namespace fb_critics
 
 #endif  // DWB_CRITICS__BASE_OBSTACLE_HPP_

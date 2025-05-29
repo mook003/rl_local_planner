@@ -37,7 +37,7 @@
 #include <vector>
 #include "dwb_critics/map_grid.hpp"
 
-namespace dwb_critics
+namespace fb_critics
 {
 /**
  * @class GoalDistCritic
@@ -60,5 +60,5 @@ protected:
     unsigned int & y);
 };
 
-}  // namespace dwb_critics
+}  // namespace fb_critics
 #endif  // DWB_CRITICS__GOAL_DIST_HPP_

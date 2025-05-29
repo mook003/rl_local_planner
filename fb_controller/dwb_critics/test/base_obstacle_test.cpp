@@ -44,8 +44,8 @@
 
 TEST(BaseObstacle, IsValidCost)
 {
-  std::shared_ptr<dwb_critics::BaseObstacleCritic> critic =
-    std::make_shared<dwb_critics::BaseObstacleCritic>();
+  std::shared_ptr<fb_critics::BaseObstacleCritic> critic =
+    std::make_shared<fb_critics::BaseObstacleCritic>();
 
   for (int i = 0; i < 256; i++) {
     // for these 3 values the cost is not "valid"
@@ -62,8 +62,8 @@ TEST(BaseObstacle, IsValidCost)
 
 TEST(BaseObstacle, ScorePose)
 {
-  std::shared_ptr<dwb_critics::BaseObstacleCritic> critic =
-    std::make_shared<dwb_critics::BaseObstacleCritic>();
+  std::shared_ptr<fb_critics::BaseObstacleCritic> critic =
+    std::make_shared<fb_critics::BaseObstacleCritic>();
 
   auto node = nav2_util::LifecycleNode::make_shared("base_obstacle_critic_tester");
 
@@ -121,8 +121,8 @@ TEST(BaseObstacle, ScorePose)
 
 TEST(BaseObstacle, CriticVisualization)
 {
-  std::shared_ptr<dwb_critics::BaseObstacleCritic> critic =
-    std::make_shared<dwb_critics::BaseObstacleCritic>();
+  std::shared_ptr<fb_critics::BaseObstacleCritic> critic =
+    std::make_shared<fb_critics::BaseObstacleCritic>();
 
   auto node = nav2_util::LifecycleNode::make_shared("base_obstacle_critic_tester");
 

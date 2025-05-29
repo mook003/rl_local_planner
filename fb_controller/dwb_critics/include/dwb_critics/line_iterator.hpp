@@ -31,7 +31,7 @@
 
 #include <stdlib.h>
 
-namespace dwb_critics
+namespace fb_critics
 {
 
 /** An iterator implementing Bresenham Ray-Tracing. */
@@ -146,6 +146,6 @@ private:
   int den_, num_, numadd_, numpixels_;
 };
 
-}  // end namespace dwb_critics
+}  // end namespace fb_critics
 
 #endif  // DWB_CRITICS__LINE_ITERATOR_HPP_

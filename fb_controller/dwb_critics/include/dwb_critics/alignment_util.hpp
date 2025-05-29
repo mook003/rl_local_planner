@@ -37,7 +37,7 @@
 
 #include "geometry_msgs/msg/pose2_d.hpp"
 
-namespace dwb_critics
+namespace fb_critics
 {
 /**
  * @brief Projects the given pose forward the specified distance in the x direction.
@@ -49,6 +49,6 @@ namespace dwb_critics
  */
 geometry_msgs::msg::Pose2D getForwardPose(const geometry_msgs::msg::Pose2D & pose, double distance);
 
-}  // namespace dwb_critics
+}  // namespace fb_critics
 
 #endif  // DWB_CRITICS__ALIGNMENT_UTIL_HPP_

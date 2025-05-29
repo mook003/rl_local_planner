@@ -38,7 +38,7 @@
 #include <string>
 #include "dwb_critics/path_dist.hpp"
 
-namespace dwb_critics
+namespace fb_critics
 {
 /**
  * @class PathAlignCritic
@@ -70,5 +70,5 @@ protected:
   double forward_point_distance_;
 };
 
-}  // namespace dwb_critics
+}  // namespace fb_critics
 #endif  // DWB_CRITICS__PATH_ALIGN_HPP_

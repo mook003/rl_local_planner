@@ -46,7 +46,7 @@
 using std::abs;
 using costmap_queue::CellData;
 
-namespace dwb_critics
+namespace fb_critics
 {
 
 // Customization of the CostmapQueue validCellToQueue method
@@ -186,4 +186,4 @@ void MapGridCritic::addCriticVisualization(
   cost_channels.push_back(grid_scores);
 }
 
-}  // namespace dwb_critics
+}  // namespace fb_critics

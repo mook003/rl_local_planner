@@ -35,7 +35,7 @@
 #include "dwb_critics/twirling.hpp"
 #include "pluginlib/class_list_macros.hpp"
 
-namespace dwb_critics
+namespace fb_critics
 {
 void TwirlingCritic::onInit()
 {
@@ -51,6 +51,6 @@ double TwirlingCritic::scoreTrajectory(const dwb_msgs::msg::Trajectory2D & traj)
 {
   return fabs(traj.velocity.theta);  // add cost for making the robot spin
 }
-}  // namespace dwb_critics
+}  // namespace fb_critics
 
-PLUGINLIB_EXPORT_CLASS(dwb_critics::TwirlingCritic, dwb_core::TrajectoryCritic)
+PLUGINLIB_EXPORT_CLASS(fb_critics::TwirlingCritic, dwb_core::TrajectoryCritic)

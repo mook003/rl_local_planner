@@ -37,7 +37,7 @@
 
 #include "dwb_core/trajectory_critic.hpp"
 
-namespace dwb_critics
+namespace fb_critics
 {
 /**
  * @class TwirlingCritic
@@ -54,6 +54,6 @@ public:
   void onInit() override;
   double scoreTrajectory(const dwb_msgs::msg::Trajectory2D & traj) override;
 };
-}  // namespace dwb_critics
+}  // namespace fb_critics
 
 #endif  // DWB_CRITICS__TWIRLING_HPP_

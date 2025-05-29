@@ -37,11 +37,11 @@
 #include "pluginlib/class_list_macros.hpp"
 #include "nav2_util/node_utils.hpp"
 
-PLUGINLIB_EXPORT_CLASS(dwb_critics::PreferForwardCritic, dwb_core::TrajectoryCritic)
+PLUGINLIB_EXPORT_CLASS(fb_critics::PreferForwardCritic, dwb_core::TrajectoryCritic)
 
 using nav2_util::declare_parameter_if_not_declared;
 
-namespace dwb_critics
+namespace fb_critics
 {
 
 void PreferForwardCritic::onInit()
@@ -85,4 +85,4 @@ double PreferForwardCritic::scoreTrajectory(const dwb_msgs::msg::Trajectory2D & 
   return fabs(traj.velocity.theta) * theta_scale_;
 }
 
-}  // namespace dwb_critics
+}  // namespace fb_critics

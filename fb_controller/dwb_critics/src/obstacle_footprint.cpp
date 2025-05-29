@@ -40,9 +40,9 @@
 #include "pluginlib/class_list_macros.hpp"
 #include "nav2_costmap_2d/cost_values.hpp"
 
-PLUGINLIB_EXPORT_CLASS(dwb_critics::ObstacleFootprintCritic, dwb_core::TrajectoryCritic)
+PLUGINLIB_EXPORT_CLASS(fb_critics::ObstacleFootprintCritic, dwb_core::TrajectoryCritic)
 
-namespace dwb_critics
+namespace fb_critics
 {
 Footprint getOrientedFootprint(
   const geometry_msgs::msg::Pose2D & pose,
@@ -162,4 +162,4 @@ double ObstacleFootprintCritic::pointCost(int x, int y)
   return cost;
 }
 
-}  // namespace dwb_critics
+}  // namespace fb_critics

@@ -43,7 +43,7 @@
 #include "dwb_core/trajectory_critic.hpp"
 #include "costmap_queue/costmap_queue.hpp"
 
-namespace dwb_critics
+namespace fb_critics
 {
 /**
  * @class MapGridCritic
@@ -137,6 +137,6 @@ protected:
   bool stop_on_failure_;
   ScoreAggregationType aggregationType_;
 };
-}  // namespace dwb_critics
+}  // namespace fb_critics
 
 #endif  // DWB_CRITICS__MAP_GRID_HPP_

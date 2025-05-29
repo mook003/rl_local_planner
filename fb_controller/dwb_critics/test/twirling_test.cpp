@@ -43,8 +43,8 @@
 
 TEST(TwirlingTests, Scoring)
 {
-  std::shared_ptr<dwb_critics::TwirlingCritic> critic =
-    std::make_shared<dwb_critics::TwirlingCritic>();
+  std::shared_ptr<fb_critics::TwirlingCritic> critic =
+    std::make_shared<fb_critics::TwirlingCritic>();
 
   auto node = nav2_util::LifecycleNode::make_shared("costmap_tester");
 

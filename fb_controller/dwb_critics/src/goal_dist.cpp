@@ -38,7 +38,7 @@
 #include "nav_2d_utils/path_ops.hpp"
 #include "nav2_costmap_2d/cost_values.hpp"
 
-namespace dwb_critics
+namespace fb_critics
 {
 bool GoalDistCritic::prepare(
   const geometry_msgs::msg::Pose2D &, const nav_2d_msgs::msg::Twist2D &,
@@ -101,6 +101,6 @@ bool GoalDistCritic::getLastPoseOnCostmap(
   }
 }
 
-}  // namespace dwb_critics
+}  // namespace fb_critics
 
-PLUGINLIB_EXPORT_CLASS(dwb_critics::GoalDistCritic, dwb_core::TrajectoryCritic)
+PLUGINLIB_EXPORT_CLASS(fb_critics::GoalDistCritic, dwb_core::TrajectoryCritic)

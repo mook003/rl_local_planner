@@ -38,7 +38,7 @@
 #include <string>
 #include "dwb_critics/goal_dist.hpp"
 
-namespace dwb_critics
+namespace fb_critics
 {
 
 /**
@@ -64,5 +64,5 @@ protected:
   double forward_point_distance_;
 };
 
-}  // namespace dwb_critics
+}  // namespace fb_critics
 #endif  // DWB_CRITICS__GOAL_ALIGN_HPP_

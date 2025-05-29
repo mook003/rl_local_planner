@@ -41,9 +41,9 @@
 #include "dwb_core/trajectory_utils.hpp"
 #include "angles/angles.h"
 
-PLUGINLIB_EXPORT_CLASS(dwb_critics::RotateToGoalCritic, dwb_core::TrajectoryCritic)
+PLUGINLIB_EXPORT_CLASS(fb_critics::RotateToGoalCritic, dwb_core::TrajectoryCritic)
 
-namespace dwb_critics
+namespace fb_critics
 {
 
 inline double hypot_sq(double dx, double dy)
@@ -132,4 +132,4 @@ double RotateToGoalCritic::scoreRotation(const dwb_msgs::msg::Trajectory2D & tra
   return fabs(angles::shortest_angular_distance(end_yaw, goal_yaw_));
 }
 
-}  // namespace dwb_critics
+}  // namespace fb_critics

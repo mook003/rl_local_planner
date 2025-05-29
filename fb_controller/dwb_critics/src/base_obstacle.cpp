@@ -41,9 +41,9 @@
 #include "nav2_costmap_2d/cost_values.hpp"
 #include "nav2_util/node_utils.hpp"
 
-PLUGINLIB_EXPORT_CLASS(dwb_critics::BaseObstacleCritic, dwb_core::TrajectoryCritic)
+PLUGINLIB_EXPORT_CLASS(fb_critics::BaseObstacleCritic, dwb_core::TrajectoryCritic)
 
-namespace dwb_critics
+namespace fb_critics
 {
 
 void BaseObstacleCritic::onInit()
@@ -114,4 +114,4 @@ void BaseObstacleCritic::addCriticVisualization(
   cost_channels.push_back(grid_scores);
 }
 
-}  // namespace dwb_critics
+}  // namespace fb_critics

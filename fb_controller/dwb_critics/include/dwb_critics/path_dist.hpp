@@ -36,7 +36,7 @@
 
 #include "dwb_critics/map_grid.hpp"
 
-namespace dwb_critics
+namespace fb_critics
 {
 /**
  * @class PathDistCritic
@@ -50,5 +50,5 @@ public:
     const geometry_msgs::msg::Pose2D & goal, const nav_2d_msgs::msg::Path2D & global_plan) override;
 };
 
-}  // namespace dwb_critics
+}  // namespace fb_critics
 #endif  // DWB_CRITICS__PATH_DIST_HPP_

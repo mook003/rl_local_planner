@@ -42,7 +42,7 @@
 
 using namespace std::chrono_literals;  // NOLINT
 
-namespace dwb_critics
+namespace fb_critics
 {
 
 /**
@@ -158,5 +158,5 @@ private:
   rclcpp::Clock::SharedPtr clock_;
 };
 
-}  // namespace dwb_critics
+}  // namespace fb_critics
 #endif  // DWB_CRITICS__OSCILLATION_HPP_
