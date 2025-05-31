@@ -30,9 +30,9 @@
         <rect fill="#FFFFFF" height="10" style="stroke: #000000; stroke-width: 1.5;" width="15" x="1435" y="719.9531" />
         <rect fill="#FFFFFF" height="2" style="stroke: #000000; stroke-width: 1.5;" width="4" x="1433" y="721.9531" />
         <rect fill="#FFFFFF" height="2" style="stroke: #000000; stroke-width: 1.5;" width="4" x="1433" y="725.9531" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="192" x="1235" y="740.9482">dwb_critics &lt;&lt;library&gt;&gt;</text>
-        <!--cluster dwb_plugins-->
+        <!--cluster fb_plugins-->
         <polygon fill="#FFFFFF" filter="url(#f1d9y2s1nydwk6)" points="46,714.9531,150,714.9531,157,737.25,1159,737.25,1159,801.9531,46,801.9531,46,714.9531" style="stroke: #000000; stroke-width: 1.5;" />
-        <line style="stroke: #000000; stroke-width: 1.5;" x1="46" x2="157" y1="737.25" y2="737.25" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="98" x="50" y="729.9482">dwb_plugins</text>
+        <line style="stroke: #000000; stroke-width: 1.5;" x1="46" x2="157" y1="737.25" y2="737.25" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="98" x="50" y="729.9482">fb_plugins</text>
         <!--cluster costmap_queue-->
         <polygon fill="#FFFFFF" filter="url(#f1d9y2s1nydwk6)" points="48,130.9531,178,130.9531,185,153.25,274,153.25,274,217.9531,48,217.9531,48,130.9531" style="stroke: #000000; stroke-width: 1.5;" />
         <line style="stroke: #000000; stroke-width: 1.5;" x1="48" x2="185" y1="153.25" y2="153.25" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="124" x="52" y="145.9482">costmap_queue</text>
@@ -163,7 +163,7 @@ package "robot_navigation" {
       [Various Path Critics <<plugin>>] -up-> TrajectoryCritic
     }
   }
-  package "dwb_plugins" {
+  package "fb_plugins" {
     [SimpleGoalChecker <<plugin>>] -up-> GoalChecker
     [StoppedGoalChecker <<plugin>>] -up-> GoalChecker
     [StandardTrajectoryGenerator <<plugin>>] -up-> TrajectoryGenerator

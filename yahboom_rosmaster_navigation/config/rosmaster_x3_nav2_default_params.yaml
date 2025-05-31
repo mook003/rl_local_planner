@@ -98,7 +98,7 @@ controller_server:
       yaw_goal_tolerance: 0.50
     FollowPath:
       # David Lu's variant of dynamic window approach 
-      plugin: "dwb_core::DWBLocalPlanner"
+      plugin: "fb_core::DWBLocalPlanner"
       debug_trajectory_details: True
       min_vel_x: 0.0
       max_vel_x: 5.0
