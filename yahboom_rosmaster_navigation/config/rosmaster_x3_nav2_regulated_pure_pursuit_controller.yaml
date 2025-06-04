@@ -97,48 +97,39 @@ controller_server:
       xy_goal_tolerance: 0.35
       yaw_goal_tolerance: 0.50
     FollowPath:
-      # David Lu's variant of dynamic window approach 
-      plugin: "fb_core::DWBLocalPlanner"
-      debug_trajectory_details: True
-      min_vel_x: 0.0
-      max_vel_x: 5.0
-      min_vel_y: 0.0
-      max_vel_y: 5.0
-      min_speed_theta: 0.0 #Curiously it's name is different from other params
-      max_vel_theta: 1.0
-      min_speed_xy: 0.0
-      max_speed_xy: 5.0
-      acc_lim_x: 3.0
-      acc_lim_y: 3.0
-      acc_lim_theta: 3.0
-      decel_lim_x: -3.0
-      decel_lim_y: -3.0
-      decel_lim_theta: -3.0
-      vx_samples: 20 #Let's make it only 20 for the sake of my computer's life
-      vy_samples: 5
-      vtheta_samples: 20
-      sim_time: 1.7
-      linear_granularity: 0.05
-      angular_granularity: 0.025
-      transform_tolerance: 0.2
-      xy_goal_tolerance: 0.5
-      trans_stopped_velocity: 0.25
-      short_circuit_trajectory_evaluation: True
-      limit_vel_cmd_in_traj: False
-      stateful: True
-      critics: ["RotateToGoal", "Oscillation", "BaseObstacle", "GoalAlign", 
-      "PathAlign", "PathDist", "GoalDist"]
-      RotateToGoal.scale: 32.0
-      RotateToGoal.slowing_factor: 5.0
-      RotateToGoal.lookahead_time: -1.0
-      BaseObstacle.scale: 0.02
-      GoalAlign.scale: 24.0
-      PathAlign.scale: 32.0
-      PathAlign.forward_point_distance: 0.1
-      GoalAlign.forward_point_distance: 0.1
-      PathDist.scale: 32.0
-      GoalDist.scale: 24.0
-
+      plugin: "nav2_rotation_shim_controller::RotationShimController"
+      primary_controller: "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController"
+      angular_dist_threshold: 0.50
+      forward_sampling_distance: 0.60
+      rotate_to_heading_angular_vel: 0.375
+      max_angular_accel: 3.2
+      simulate_ahead_time: 1.0
+      rotate_to_goal_heading: false
+      rotate_to_heading_once: false
+      # Regulated Pure Pursuit
+      desired_linear_vel: 0.4
+      lookahead_dist: 0.7 # not being used when use_velocity_scaled_lookahead_dist: true
+      min_lookahead_dist: 0.5 # Can go lower than 0.5
+      max_lookahead_dist: 0.7 # Going more than 0.7 causes too many corrections
+      lookahead_time: 1.5
+      rotate_to_heading_angular_vel: 0.4
+      transform_tolerance: 0.1
+      use_velocity_scaled_lookahead_dist: true
+      min_approach_linear_velocity: 0.05
+      approach_velocity_scaling_dist: 0.6
+      use_collision_detection: true
+      max_allowed_time_to_collision_up_to_carrot: 1.5
+      use_regulated_linear_velocity_scaling: true
+      use_fixed_curvature_lookahead: false
+      curvature_lookahead_dist: 0.6
+      use_cost_regulated_linear_velocity_scaling: true
+      regulated_linear_scaling_min_radius: 0.85
+      regulated_linear_scaling_min_speed: 0.25
+      use_rotate_to_heading: true
+      allow_reversing: false
+      rotate_to_heading_min_angle: 0.785
+      max_angular_accel: 2.5
+      max_robot_pose_search_dist: 10.0
 
 local_costmap:
   local_costmap:

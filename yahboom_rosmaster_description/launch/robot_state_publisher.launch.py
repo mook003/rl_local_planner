@@ -18,7 +18,7 @@ from launch.substitutions import Command, LaunchConfiguration, PathJoinSubstitut
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
-
+from ament_index_python.packages import get_package_share_directory
 
 def process_ros2_controllers_config(context):
     """Process the ROS 2 controller configuration yaml file before loading the URDF.
@@ -43,12 +43,13 @@ def process_ros2_controllers_config(context):
 
     # Define both source and install paths
     src_config_path = os.path.join(
-        '/home/ws/src/yahboom_rosmaster_description/config',
-        robot_name
+        get_package_share_directory("yahboom_rosmaster_description"), "config",
+        robot_name,
     )
+    
     install_config_path = os.path.join(
-        '/home/ws/install/yahboom_rosmaster_description/share/yahboom_rosmaster_description/config',
-        robot_name
+        get_package_share_directory("yahboom_rosmaster_description"), "config",
+        robot_name,
     )
 
     # Read from source template
