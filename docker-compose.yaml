@@ -4,7 +4,7 @@ x-common: &common-setup
   privileged: true
   volumes: 
     - ${HOME}/.Xauthority:/home/mobile/.Xauthority:rw
-    - .:/home/ws/src:rw
+    - .:/root/ros2_ws/src:rw
     - /tmp/.X11-unix:/tmp/.X11-unix:rw
     - /dev/dri:/dev/dri:rw
 
@@ -23,7 +23,7 @@ services:
     <<: *common-setup
     stdin_open: true  # docker run -i
     tty: true        # docker run -t
-    working_dir: /home/ws
+    working_dir: /root/ros2_ws
     command: []
 
   simulator:
