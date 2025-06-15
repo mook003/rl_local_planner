@@ -22,17 +22,17 @@
         <!--cluster dwb_local_planner-->
         <polygon fill="#FFFFFF" filter="url(#f1d9y2s1nydwk6)" points="504,432.9531,654,432.9531,661,455.25,1028,455.25,1028,638.9531,504,638.9531,504,432.9531" style="stroke: #000000; stroke-width: 1.5;" />
         <line style="stroke: #000000; stroke-width: 1.5;" x1="504" x2="661" y1="455.25" y2="455.25" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="144" x="508" y="447.9482">dwb_local_planner</text>
-        <!--cluster dwb_critics-->
+        <!--cluster fb_critics-->
         <polygon fill="#FFFFFF" filter="url(#f1d9y2s1nydwk6)" points="1183,671.9531,1278,671.9531,1285,694.25,1479,694.25,1479,825.9531,1183,825.9531,1183,671.9531" style="stroke: #000000; stroke-width: 1.5;" />
-        <line style="stroke: #000000; stroke-width: 1.5;" x1="1183" x2="1285" y1="694.25" y2="694.25" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="89" x="1187" y="686.9482">dwb_critics</text>
-        <!--cluster dwb_critics <<library>>-->
+        <line style="stroke: #000000; stroke-width: 1.5;" x1="1183" x2="1285" y1="694.25" y2="694.25" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="89" x="1187" y="686.9482">fb_critics</text>
+        <!--cluster fb_critics <<library>>-->
         <rect fill="#FFFFFF" filter="url(#f1d9y2s1nydwk6)" height="87" style="stroke: #000000; stroke-width: 1.5;" width="248" x="1207" y="714.9531" />
         <rect fill="#FFFFFF" height="10" style="stroke: #000000; stroke-width: 1.5;" width="15" x="1435" y="719.9531" />
         <rect fill="#FFFFFF" height="2" style="stroke: #000000; stroke-width: 1.5;" width="4" x="1433" y="721.9531" />
-        <rect fill="#FFFFFF" height="2" style="stroke: #000000; stroke-width: 1.5;" width="4" x="1433" y="725.9531" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="192" x="1235" y="740.9482">dwb_critics &lt;&lt;library&gt;&gt;</text>
-        <!--cluster dwb_plugins-->
+        <rect fill="#FFFFFF" height="2" style="stroke: #000000; stroke-width: 1.5;" width="4" x="1433" y="725.9531" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="192" x="1235" y="740.9482">fb_critics &lt;&lt;library&gt;&gt;</text>
+        <!--cluster fb_plugins-->
         <polygon fill="#FFFFFF" filter="url(#f1d9y2s1nydwk6)" points="46,714.9531,150,714.9531,157,737.25,1159,737.25,1159,801.9531,46,801.9531,46,714.9531" style="stroke: #000000; stroke-width: 1.5;" />
-        <line style="stroke: #000000; stroke-width: 1.5;" x1="46" x2="157" y1="737.25" y2="737.25" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="98" x="50" y="729.9482">dwb_plugins</text>
+        <line style="stroke: #000000; stroke-width: 1.5;" x1="46" x2="157" y1="737.25" y2="737.25" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="98" x="50" y="729.9482">fb_plugins</text>
         <!--cluster costmap_queue-->
         <polygon fill="#FFFFFF" filter="url(#f1d9y2s1nydwk6)" points="48,130.9531,178,130.9531,185,153.25,274,153.25,274,217.9531,48,217.9531,48,130.9531" style="stroke: #000000; stroke-width: 1.5;" />
         <line style="stroke: #000000; stroke-width: 1.5;" x1="48" x2="185" y1="153.25" y2="153.25" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="124" x="52" y="145.9482">costmap_queue</text>
@@ -158,12 +158,12 @@ package "robot_navigation" {
     [DWBLocalPlanner <<plugin>>] .down.> TrajectoryCritic
   }
 
-  package "dwb_critics" {
-    component "dwb_critics <<library>>" {
+  package "fb_critics" {
+    component "fb_critics <<library>>" {
       [Various Path Critics <<plugin>>] -up-> TrajectoryCritic
     }
   }
-  package "dwb_plugins" {
+  package "fb_plugins" {
     [SimpleGoalChecker <<plugin>>] -up-> GoalChecker
     [StoppedGoalChecker <<plugin>>] -up-> GoalChecker
     [StandardTrajectoryGenerator <<plugin>>] -up-> TrajectoryGenerator

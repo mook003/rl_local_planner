@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>nav2_dwb_controller</name>
+  <name>fb_controller</name>
   <version>1.3.6</version>
   <description>
     ROS2 controller (DWB) metapackage
@@ -12,11 +12,11 @@
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
-  <depend>costmap_queue</depend>
-  <depend>dwb_core</depend>
-  <depend>dwb_critics</depend>
-  <depend>dwb_msgs</depend>
-  <depend>dwb_plugins</depend>
+  <depend>fb_costmap_queue</depend>
+  <depend>fb_core</depend>
+  <depend>fb_critics</depend>
+  <depend>fb_msgs</depend>
+  <depend>fb_plugins</depend>
   <depend>nav_2d_msgs</depend>
   <depend>nav_2d_utils</depend>
 
