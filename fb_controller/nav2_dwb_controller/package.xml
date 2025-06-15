@@ -14,7 +14,7 @@
 
   <depend>fb_costmap_queue</depend>
   <depend>fb_core</depend>
-  <depend>dwb_critics</depend>
+  <depend>fb_critics</depend>
   <depend>fb_msgs</depend>
   <depend>fb_plugins</depend>
   <depend>nav_2d_msgs</depend>

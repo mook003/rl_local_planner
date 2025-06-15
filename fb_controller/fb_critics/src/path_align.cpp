@@ -32,10 +32,10 @@
  *  POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include "dwb_critics/path_align.hpp"
+#include "fb_critics/path_align.hpp"
 #include <vector>
 #include <string>
-#include "dwb_critics/alignment_util.hpp"
+#include "fb_critics/alignment_util.hpp"
 #include "pluginlib/class_list_macros.hpp"
 #include "nav_2d_utils/parameters.hpp"
 

@@ -38,7 +38,7 @@
 
 #include "gtest/gtest.h"
 #include "rclcpp/rclcpp.hpp"
-#include "dwb_critics/twirling.hpp"
+#include "fb_critics/twirling.hpp"
 #include "fb_core/exceptions.hpp"
 
 TEST(TwirlingTests, Scoring)

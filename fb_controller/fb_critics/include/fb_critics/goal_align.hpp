@@ -31,34 +31,38 @@
  *  ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
  *  POSSIBILITY OF SUCH DAMAGE.
  */
-#ifndef DWB_CRITICS__GOAL_DIST_HPP_
-#define DWB_CRITICS__GOAL_DIST_HPP_
+#ifndef DWB_CRITICS__GOAL_ALIGN_HPP_
+#define DWB_CRITICS__GOAL_ALIGN_HPP_
 
 #include <vector>
-#include "dwb_critics/map_grid.hpp"
+#include <string>
+#include "fb_critics/goal_dist.hpp"
 
 namespace fb_critics
 {
+
 /**
- * @class GoalDistCritic
- * @brief Scores trajectories based on how far along the global path they end up.
+ * @class GoalAlignCritic
+ * @brief Scores trajectories based on whether the robot ends up pointing toward the eventual goal
  *
- * This trajectory critic helps ensure progress along the global path. It finds the pose from the
- * global path farthest from the robot that is still on the costmap, and aims for that point by
- * assigning the lowest cost to the cell corresponding with that farthest pose.
+ * Similar to GoalDistCritic, this critic finds the pose from the global path farthest from the robot
+ * that is still on the costmap and then evaluates how far the front of the robot is from that point.
+ * This works as a proxy to calculating which way the robot should be pointing.
  */
-class GoalDistCritic : public MapGridCritic
+class GoalAlignCritic : public GoalDistCritic
 {
 public:
+  GoalAlignCritic()
+  : forward_point_distance_(0.0) {}
+  void onInit() override;
   bool prepare(
     const geometry_msgs::msg::Pose2D & pose, const nav_2d_msgs::msg::Twist2D & vel,
     const geometry_msgs::msg::Pose2D & goal, const nav_2d_msgs::msg::Path2D & global_plan) override;
+  double scorePose(const geometry_msgs::msg::Pose2D & pose) override;
 
 protected:
-  bool getLastPoseOnCostmap(
-    const nav_2d_msgs::msg::Path2D & global_plan, unsigned int & x,
-    unsigned int & y);
+  double forward_point_distance_;
 };
 
 }  // namespace fb_critics
-#endif  // DWB_CRITICS__GOAL_DIST_HPP_
+#endif  // DWB_CRITICS__GOAL_ALIGN_HPP_

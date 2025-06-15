@@ -39,7 +39,7 @@
 
 #include "gtest/gtest.h"
 #include "rclcpp/rclcpp.hpp"
-#include "dwb_critics/obstacle_footprint.hpp"
+#include "fb_critics/obstacle_footprint.hpp"
 #include "fb_core/exceptions.hpp"
 
 TEST(BaseObstacle, IsValidCost)

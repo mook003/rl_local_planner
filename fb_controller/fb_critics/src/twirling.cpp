@@ -32,7 +32,7 @@
  *  POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include "dwb_critics/twirling.hpp"
+#include "fb_critics/twirling.hpp"
 #include "pluginlib/class_list_macros.hpp"
 
 namespace fb_critics

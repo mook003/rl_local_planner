@@ -38,7 +38,7 @@
 
 #include "gtest/gtest.h"
 #include "rclcpp/rclcpp.hpp"
-#include "dwb_critics/obstacle_footprint.hpp"
+#include "fb_critics/obstacle_footprint.hpp"
 #include "fb_core/exceptions.hpp"
 
 class OpenObstacleFootprintCritic : public fb_critics::ObstacleFootprintCritic

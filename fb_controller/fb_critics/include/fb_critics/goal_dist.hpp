@@ -31,24 +31,34 @@
  *  ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
  *  POSSIBILITY OF SUCH DAMAGE.
  */
-#ifndef DWB_CRITICS__PATH_DIST_HPP_
-#define DWB_CRITICS__PATH_DIST_HPP_
+#ifndef DWB_CRITICS__GOAL_DIST_HPP_
+#define DWB_CRITICS__GOAL_DIST_HPP_
 
-#include "dwb_critics/map_grid.hpp"
+#include <vector>
+#include "fb_critics/map_grid.hpp"
 
 namespace fb_critics
 {
 /**
- * @class PathDistCritic
- * @brief Scores trajectories based on how far from the global path they end up.
+ * @class GoalDistCritic
+ * @brief Scores trajectories based on how far along the global path they end up.
+ *
+ * This trajectory critic helps ensure progress along the global path. It finds the pose from the
+ * global path farthest from the robot that is still on the costmap, and aims for that point by
+ * assigning the lowest cost to the cell corresponding with that farthest pose.
  */
-class PathDistCritic : public MapGridCritic
+class GoalDistCritic : public MapGridCritic
 {
 public:
   bool prepare(
     const geometry_msgs::msg::Pose2D & pose, const nav_2d_msgs::msg::Twist2D & vel,
     const geometry_msgs::msg::Pose2D & goal, const nav_2d_msgs::msg::Path2D & global_plan) override;
+
+protected:
+  bool getLastPoseOnCostmap(
+    const nav_2d_msgs::msg::Path2D & global_plan, unsigned int & x,
+    unsigned int & y);
 };
 
 }  // namespace fb_critics
-#endif  // DWB_CRITICS__PATH_DIST_HPP_
+#endif  // DWB_CRITICS__GOAL_DIST_HPP_

@@ -2,7 +2,7 @@
 <package format="2">
   <name>fb_critics</name>
   <version>1.3.6</version>
-  <description>The dwb_critics package</description>
+  <description>The fb_critics package</description>
   <maintainer email="davidvlu@gmail.com">David V. Lu!!</maintainer>
   <license>BSD-3-Clause</license>
 

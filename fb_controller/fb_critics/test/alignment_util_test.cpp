@@ -38,7 +38,7 @@
 
 #include "gtest/gtest.h"
 #include "rclcpp/rclcpp.hpp"
-#include "dwb_critics/alignment_util.hpp"
+#include "fb_critics/alignment_util.hpp"
 #include "fb_core/exceptions.hpp"
 
 TEST(AlignmentUtil, TestProjection)

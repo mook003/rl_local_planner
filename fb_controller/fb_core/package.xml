@@ -45,6 +45,6 @@
 
   <export>
     <build_type>ament_cmake</build_type>
-    <nav2_core plugin="${prefix}/local_planner_plugin.xml" />
+    <nav2_core plugin="${prefix}/fb_local_planner_plugin.xml" />
   </export>
 </package>

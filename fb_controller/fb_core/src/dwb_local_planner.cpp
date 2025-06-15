@@ -197,7 +197,7 @@ DWBLocalPlanner::loadCritics()
 
   node->get_parameter(dwb_plugin_name_ + ".default_critic_namespaces", default_critic_namespaces_);
   if (default_critic_namespaces_.empty()) {
-    default_critic_namespaces_.emplace_back("dwb_critics");
+    default_critic_namespaces_.emplace_back("fb_critics");
   }
 
   std::vector<std::string> critic_names;

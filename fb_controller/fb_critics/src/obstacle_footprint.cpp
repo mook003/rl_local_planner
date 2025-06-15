@@ -32,10 +32,10 @@
  *  POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include "dwb_critics/obstacle_footprint.hpp"
+#include "fb_critics/obstacle_footprint.hpp"
 #include <algorithm>
 #include <vector>
-#include "dwb_critics/line_iterator.hpp"
+#include "fb_critics/line_iterator.hpp"
 #include "fb_core/exceptions.hpp"
 #include "pluginlib/class_list_macros.hpp"
 #include "nav2_costmap_2d/cost_values.hpp"
