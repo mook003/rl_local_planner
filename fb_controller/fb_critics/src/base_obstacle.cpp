@@ -57,8 +57,8 @@ void BaseObstacleCritic::onInit()
 
   nav2_util::declare_parameter_if_not_declared(
     node,
-    dwb_plugin_name_ + "." + name_ + ".sum_scores", rclcpp::ParameterValue(false));
-  node->get_parameter(dwb_plugin_name_ + "." + name_ + ".sum_scores", sum_scores_);
+    fb_plugin_name_ + "." + name_ + ".sum_scores", rclcpp::ParameterValue(false));
+  node->get_parameter(fb_plugin_name_ + "." + name_ + ".sum_scores", sum_scores_);
 }
 
 double BaseObstacleCritic::scoreTrajectory(const fb_msgs::msg::Trajectory2D & traj)

@@ -32,8 +32,8 @@
  *  POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef DWB_CRITICS__MAP_GRID_HPP_
-#define DWB_CRITICS__MAP_GRID_HPP_
+#ifndef FB_CRITICS__MAP_GRID_HPP_
+#define FB_CRITICS__MAP_GRID_HPP_
 
 #include <vector>
 #include <memory>
@@ -121,7 +121,7 @@ protected:
   };
 
   /**
-   * @brief Clear the queuDWB_CRITICS_MAP_GRID_He and set cell_values_ to the appropriate number of unreachableCellScore
+   * @brief Clear the queuFB_CRITICS_MAP_GRID_He and set cell_values_ to the appropriate number of unreachableCellScore
    */
   void reset() override;
 
@@ -139,4 +139,4 @@ protected:
 };
 }  // namespace fb_critics
 
-#endif  // DWB_CRITICS__MAP_GRID_HPP_
+#endif  // FB_CRITICS__MAP_GRID_HPP_

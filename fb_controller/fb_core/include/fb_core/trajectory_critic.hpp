@@ -101,13 +101,13 @@ public:
     node_ = nh;
     name_ = name;
     costmap_ros_ = costmap_ros;
-    dwb_plugin_name_ = ns;
-    if (!nh->has_parameter(dwb_plugin_name_ + "." + name_ + ".scale")) {
+    fb_plugin_name_ = ns;
+    if (!nh->has_parameter(fb_plugin_name_ + "." + name_ + ".scale")) {
       nh->declare_parameter(
-        dwb_plugin_name_ + "." + name_ + ".scale",
+        fb_plugin_name_ + "." + name_ + ".scale",
         rclcpp::ParameterValue(1.0));
     }
-    nh->get_parameter(dwb_plugin_name_ + "." + name_ + ".scale", scale_);
+    nh->get_parameter(fb_plugin_name_ + "." + name_ + ".scale", scale_);
     onInit();
   }
   virtual void onInit() {}
@@ -179,7 +179,7 @@ public:
 
 protected:
   std::string name_;
-  std::string dwb_plugin_name_;
+  std::string fb_plugin_name_;
   std::shared_ptr<nav2_costmap_2d::Costmap2DROS> costmap_ros_;
   double scale_;
   rclcpp_lifecycle::LifecycleNode::WeakPtr node_;

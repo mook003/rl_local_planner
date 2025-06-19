@@ -70,11 +70,11 @@ void MapGridCritic::onInit()
 
   nav2_util::declare_parameter_if_not_declared(
     node,
-    dwb_plugin_name_ + "." + name_ + ".aggregation_type",
+    fb_plugin_name_ + "." + name_ + ".aggregation_type",
     rclcpp::ParameterValue(std::string("last")));
 
   std::string aggro_str;
-  node->get_parameter(dwb_plugin_name_ + "." + name_ + ".aggregation_type", aggro_str);
+  node->get_parameter(fb_plugin_name_ + "." + name_ + ".aggregation_type", aggro_str);
   std::transform(aggro_str.begin(), aggro_str.end(), aggro_str.begin(), ::tolower);
   if (aggro_str == "last") {
     aggregationType_ = ScoreAggregationType::Last;

@@ -31,8 +31,8 @@
  *  ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
  *  POSSIBILITY OF SUCH DAMAGE.
  */
-#ifndef DWB_CRITICS__ROTATE_TO_GOAL_HPP_
-#define DWB_CRITICS__ROTATE_TO_GOAL_HPP_
+#ifndef FB_CRITICS__ROTATE_TO_GOAL_HPP_
+#define FB_CRITICS__ROTATE_TO_GOAL_HPP_
 
 #include <string>
 #include <vector>
@@ -63,7 +63,7 @@ namespace fb_critics
  * between the goal pose and a pose from the trajectory. Which pose depends on the lookahead_time parameter.
  *  * If the lookahead_time parameter is negative, the pose evaluated will be the last pose in the trajectory,
  *    which is the same as DWA's behavior. This is the default.
- *  * Otherwise, a new pose will be projected using the dwb_local_planner::projectPose. By using a lookahead
+ *  * Otherwise, a new pose will be projected using the fb_local_planner::projectPose. By using a lookahead
  *    time shorter than sim_time, the critic will be less concerned about overshooting the goal yaw and thus will
  *    continue to turn faster for longer.
  */
@@ -98,4 +98,4 @@ private:
 };
 
 }  // namespace fb_critics
-#endif  // DWB_CRITICS__ROTATE_TO_GOAL_HPP_
+#endif  // FB_CRITICS__ROTATE_TO_GOAL_HPP_

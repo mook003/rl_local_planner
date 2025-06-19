@@ -32,8 +32,8 @@
  *  POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef DWB_CRITICS__OBSTACLE_FOOTPRINT_HPP_
-#define DWB_CRITICS__OBSTACLE_FOOTPRINT_HPP_
+#ifndef FB_CRITICS__OBSTACLE_FOOTPRINT_HPP_
+#define FB_CRITICS__OBSTACLE_FOOTPRINT_HPP_
 
 #include <vector>
 #include "fb_critics/base_obstacle.hpp"
@@ -97,4 +97,4 @@ protected:
 };
 }  // namespace fb_critics
 
-#endif  // DWB_CRITICS__OBSTACLE_FOOTPRINT_HPP_
+#endif  // FB_CRITICS__OBSTACLE_FOOTPRINT_HPP_

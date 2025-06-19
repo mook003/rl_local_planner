@@ -55,8 +55,8 @@ namespace fb_core
 {
 
 /**
- * @class DWBPublisher
- * @brief Consolidation of all the publishing logic for the DWB Local Planner.
+ * @class FBPublisher
+ * @brief Consolidation of all the publishing logic for the FB Local Planner.
  *
  * Right now, it can publish
  *   1) The Global Plan (as passed in using setPath)
@@ -66,10 +66,10 @@ namespace fb_core
  *   5) Markers representing the different trajectories evaluated
  *   6) The CostGrid (in the form of a complex PointCloud2)
  */
-class DWBPublisher
+class FBPublisher
 {
 public:
-  explicit DWBPublisher(
+  explicit FBPublisher(
     const rclcpp_lifecycle::LifecycleNode::WeakPtr & parent,
     const std::string & plugin_name);
 

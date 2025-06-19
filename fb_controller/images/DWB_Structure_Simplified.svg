@@ -7,7 +7,7 @@
             <feBlend in="SourceGraphic" in2="blurOut3" mode="normal" />
         </filter>
     </defs>
-    <g><text fill="#000000" font-family="sans-serif" font-size="18" lengthAdjust="spacingAndGlyphs" textLength="169" x="684" y="16.708">DWB Local Planner</text>
+    <g><text fill="#000000" font-family="sans-serif" font-size="18" lengthAdjust="spacingAndGlyphs" textLength="169" x="684" y="16.708">FB Local Planner</text>
         <!--cluster robot_navigation-->
         <polygon fill="#FFFFFF" filter="url(#f1d9y2s1nydwk6)" points="22,44.9531,159,44.9531,166,67.25,1503,67.25,1503,849.9531,22,849.9531,22,44.9531" style="stroke: #000000; stroke-width: 1.5;" />
         <line style="stroke: #000000; stroke-width: 1.5;" x1="22" x2="166" y1="67.25" y2="67.25" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="131" x="26" y="59.9482">robot_navigation</text>
@@ -19,9 +19,9 @@
         <!--cluster nav_core_adapter-->
         <polygon fill="#DDDDDD" filter="url(#f1d9y2s1nydwk6)" points="323,130.9531,468,130.9531,475,153.25,1126,153.25,1126,217.9531,323,217.9531,323,130.9531" style="stroke: #000000; stroke-width: 1.5;" />
         <line style="stroke: #000000; stroke-width: 1.5;" x1="323" x2="475" y1="153.25" y2="153.25" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="139" x="327" y="145.9482">nav_core_adapter</text>
-        <!--cluster dwb_local_planner-->
+        <!--cluster fb_local_planner-->
         <polygon fill="#FFFFFF" filter="url(#f1d9y2s1nydwk6)" points="504,432.9531,654,432.9531,661,455.25,1028,455.25,1028,638.9531,504,638.9531,504,432.9531" style="stroke: #000000; stroke-width: 1.5;" />
-        <line style="stroke: #000000; stroke-width: 1.5;" x1="504" x2="661" y1="455.25" y2="455.25" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="144" x="508" y="447.9482">dwb_local_planner</text>
+        <line style="stroke: #000000; stroke-width: 1.5;" x1="504" x2="661" y1="455.25" y2="455.25" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="144" x="508" y="447.9482">fb_local_planner</text>
         <!--cluster fb_critics-->
         <polygon fill="#FFFFFF" filter="url(#f1d9y2s1nydwk6)" points="1183,671.9531,1278,671.9531,1285,694.25,1479,694.25,1479,825.9531,1183,825.9531,1183,671.9531" style="stroke: #000000; stroke-width: 1.5;" />
         <line style="stroke: #000000; stroke-width: 1.5;" x1="1183" x2="1285" y1="694.25" y2="694.25" /><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="89" x="1187" y="686.9482">fb_critics</text>
@@ -52,14 +52,14 @@
         <rect fill="#FEFECE" filter="url(#f1d9y2s1nydwk6)" height="36.2969" style="stroke: #A80036; stroke-width: 1.5;" width="225" x="884.5" y="165.9531" />
         <rect fill="#FEFECE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="879.5" y="170.9531" />
         <rect fill="#FEFECE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="879.5" y="192.25" /><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="205" x="894.5" y="188.9482">LocalPlannerAdapter «plugin»</text>
-        <!--entity DWBLocalPlanner <<plugin>>-->
+        <!--entity FBLocalPlanner <<plugin>>-->
         <rect fill="#FEFECE" filter="url(#f1d9y2s1nydwk6)" height="36.2969" style="stroke: #A80036; stroke-width: 1.5;" width="205" x="519.5" y="467.9531" />
         <rect fill="#FEFECE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="514.5" y="472.9531" />
-        <rect fill="#FEFECE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="514.5" y="494.25" /><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="185" x="529.5" y="490.9482">DWBLocalPlanner «plugin»</text>
-        <!--entity DebugDWBLocalPlanner <<plugin>>-->
+        <rect fill="#FEFECE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="514.5" y="494.25" /><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="185" x="529.5" y="490.9482">FBLocalPlanner «plugin»</text>
+        <!--entity DebugFBLocalPlanner <<plugin>>-->
         <rect fill="#FEFECE" filter="url(#f1d9y2s1nydwk6)" height="36.2969" style="stroke: #A80036; stroke-width: 1.5;" width="252" x="760" y="467.9531" />
         <rect fill="#FEFECE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="755" y="472.9531" />
-        <rect fill="#FEFECE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="755" y="494.25" /><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="232" x="770" y="490.9482">DebugDWBLocalPlanner «plugin»</text>
+        <rect fill="#FEFECE" height="5" style="stroke: #A80036; stroke-width: 1.5;" width="10" x="755" y="494.25" /><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="232" x="770" y="490.9482">DebugFBLocalPlanner «plugin»</text>
         <!--entity GoalChecker-->
         <ellipse cx="766" cy="593.9531" fill="#FEFECE" filter="url(#f1d9y2s1nydwk6)" rx="8" ry="8" style="stroke: #A80036; stroke-width: 2.0;" /><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="89" x="721.5" y="623.9482">GoalChecker</text>
         <!--entity TrajectoryGenerator-->
@@ -99,20 +99,20 @@
         <!--link LocalPlannerAdapter <<plugin>> to LocalPlanner-->
         <path d="M982.407,202.1561 C957.262,231.7981 906.36,291.8051 884.434,317.6521 " fill="none" id="LocalPlannerAdapter &lt;&lt;plugin&gt;&gt;-LocalPlanner" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;" />
         <polygon fill="#A80036" points="880.931,321.7831,889.8033,317.5073,884.1654,317.9702,883.7025,312.3323,880.931,321.7831" style="stroke: #A80036; stroke-width: 1.0;" /><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="23" x="954" y="247.02">use</text>
-        <!--link LocalPlanner to DWBLocalPlanner <<plugin>>-->
-        <path d="M866.254,344.4081 C855.056,361.3641 832.729,391.4831 806,407.9531 C781.309,423.1671 770.122,414.6841 743,424.9531 C711.204,436.9921 676.608,454.6421 652.585,467.6851 " fill="none" id="LocalPlanner-DWBLocalPlanner &lt;&lt;plugin&gt;&gt;" style="stroke: #A80036; stroke-width: 1.0;" />
+        <!--link LocalPlanner to FBLocalPlanner <<plugin>>-->
+        <path d="M866.254,344.4081 C855.056,361.3641 832.729,391.4831 806,407.9531 C781.309,423.1671 770.122,414.6841 743,424.9531 C711.204,436.9921 676.608,454.6421 652.585,467.6851 " fill="none" id="LocalPlanner-FBLocalPlanner &lt;&lt;plugin&gt;&gt;" style="stroke: #A80036; stroke-width: 1.0;" />
         <polygon fill="#A80036" points="869.112,339.9961,860.8611,345.3741,866.3931,344.1923,867.575,349.7243,869.112,339.9961" style="stroke: #A80036; stroke-width: 1.0;" />
-        <!--link LocalPlanner to DebugDWBLocalPlanner <<plugin>>-->
-        <path d="M875.041,345.2201 C877.216,372.9541 882.242,437.0381 884.657,467.8291 " fill="none" id="LocalPlanner-DebugDWBLocalPlanner &lt;&lt;plugin&gt;&gt;" style="stroke: #A80036; stroke-width: 1.0;" />
+        <!--link LocalPlanner to DebugFBLocalPlanner <<plugin>>-->
+        <path d="M875.041,345.2201 C877.216,372.9541 882.242,437.0381 884.657,467.8291 " fill="none" id="LocalPlanner-DebugFBLocalPlanner &lt;&lt;plugin&gt;&gt;" style="stroke: #A80036; stroke-width: 1.0;" />
         <polygon fill="#A80036" points="874.645,340.1791,871.3619,349.4647,875.0365,345.1638,879.3373,348.8383,874.645,340.1791" style="stroke: #A80036; stroke-width: 1.0;" />
-        <!--link DWBLocalPlanner <<plugin>> to GoalChecker-->
-        <path d="M645.136,503.9841 C675.523,526.3521 727.896,564.9041 752.496,583.0121 " fill="none" id="DWBLocalPlanner &lt;&lt;plugin&gt;&gt;-GoalChecker" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;" />
+        <!--link FBLocalPlanner <<plugin>> to GoalChecker-->
+        <path d="M645.136,503.9841 C675.523,526.3521 727.896,564.9041 752.496,583.0121 " fill="none" id="FBLocalPlanner &lt;&lt;plugin&gt;&gt;-GoalChecker" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;" />
         <polygon fill="#A80036" points="756.754,586.1471,751.8785,577.5897,752.7278,583.1824,747.135,584.0317,756.754,586.1471" style="stroke: #A80036; stroke-width: 1.0;" />
-        <!--link DWBLocalPlanner <<plugin>> to TrajectoryGenerator-->
-        <path d="M617.983,503.9841 C612.987,525.1671 604.568,560.8661 600.062,579.9691 " fill="none" id="DWBLocalPlanner &lt;&lt;plugin&gt;&gt;-TrajectoryGenerator" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;" />
+        <!--link FBLocalPlanner <<plugin>> to TrajectoryGenerator-->
+        <path d="M617.983,503.9841 C612.987,525.1671 604.568,560.8661 600.062,579.9691 " fill="none" id="FBLocalPlanner &lt;&lt;plugin&gt;&gt;-TrajectoryGenerator" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;" />
         <polygon fill="#A80036" points="598.902,584.8911,604.8622,577.0504,600.0504,580.0248,597.076,575.213,598.902,584.8911" style="stroke: #A80036; stroke-width: 1.0;" />
-        <!--link DWBLocalPlanner <<plugin>> to TrajectoryCritic-->
-        <path d="M671.807,503.9841 C744.501,528.8401 875.644,573.6831 918.236,588.2471 " fill="none" id="DWBLocalPlanner &lt;&lt;plugin&gt;&gt;-TrajectoryCritic" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;" />
+        <!--link FBLocalPlanner <<plugin>> to TrajectoryCritic-->
+        <path d="M671.807,503.9841 C744.501,528.8401 875.644,573.6831 918.236,588.2471 " fill="none" id="FBLocalPlanner &lt;&lt;plugin&gt;&gt;-TrajectoryCritic" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;" />
         <polygon fill="#A80036" points="922.981,589.8691,915.7608,583.1707,918.2503,588.2503,913.1707,590.7398,922.981,589.8691" style="stroke: #A80036; stroke-width: 1.0;" />
         <!--link TrajectoryCritic to Various Path Critics <<plugin>>-->
         <path d="M946.289,598.0121 C982.755,606.0881 1081.84,629.7411 1159,663.9531 C1214.52,688.5711 1274.27,727.4851 1306.68,749.7671 " fill="none" id="TrajectoryCritic-Various Path Critics &lt;&lt;plugin&gt;&gt;" style="stroke: #A80036; stroke-width: 1.0;" />
@@ -130,8 +130,8 @@
         <path d="M589.866,607.7361 C572.821,638.2731 529.728,715.4831 510.508,749.9191 " fill="none" id="TrajectoryGenerator-LimitedAccelGenerator &lt;&lt;plugin&gt;&gt;" style="stroke: #A80036; stroke-width: 1.0;" />
         <polygon fill="#A80036" points="592.37,603.2491,584.4904,609.1578,589.9328,607.6149,591.4757,613.0573,592.37,603.2491" style="stroke: #A80036; stroke-width: 1.0;" />
         <!--
-@startuml DWB_Structure_Simplified
-title DWB Local Planner
+@startuml FB_Structure_Simplified
+title FB Local Planner
 package "robot_navigation" {
   cloud "Removed in ROS 2" #DDDDDD {
     package "nav_core2" {
@@ -145,17 +145,17 @@ package "robot_navigation" {
       [LocalPlannerAdapter <<plugin>>] ..> LocalPlanner : use
     }
   }
-  package "dwb_local_planner" {
-    [DWBLocalPlanner <<plugin>>] -up-> LocalPlanner
-    [DebugDWBLocalPlanner <<plugin>>] -up-> LocalPlanner
+  package "fb_local_planner" {
+    [FBLocalPlanner <<plugin>>] -up-> LocalPlanner
+    [DebugFBLocalPlanner <<plugin>>] -up-> LocalPlanner
 
     interface GoalChecker
     interface TrajectoryGenerator
     interface TrajectoryCritic
 
-    [DWBLocalPlanner <<plugin>>] .down.> GoalChecker
-    [DWBLocalPlanner <<plugin>>] .down.> TrajectoryGenerator
-    [DWBLocalPlanner <<plugin>>] .down.> TrajectoryCritic
+    [FBLocalPlanner <<plugin>>] .down.> GoalChecker
+    [FBLocalPlanner <<plugin>>] .down.> TrajectoryGenerator
+    [FBLocalPlanner <<plugin>>] .down.> TrajectoryCritic
   }
 
   package "fb_critics" {

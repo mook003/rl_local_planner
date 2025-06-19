@@ -32,8 +32,8 @@
  *  POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef DWB_CRITICS__ALIGNMENT_UTIL_HPP_
-#define DWB_CRITICS__ALIGNMENT_UTIL_HPP_
+#ifndef FB_CRITICS__ALIGNMENT_UTIL_HPP_
+#define FB_CRITICS__ALIGNMENT_UTIL_HPP_
 
 #include "geometry_msgs/msg/pose2_d.hpp"
 
@@ -51,4 +51,4 @@ geometry_msgs::msg::Pose2D getForwardPose(const geometry_msgs::msg::Pose2D & pos
 
 }  // namespace fb_critics
 
-#endif  // DWB_CRITICS__ALIGNMENT_UTIL_HPP_
+#endif  // FB_CRITICS__ALIGNMENT_UTIL_HPP_

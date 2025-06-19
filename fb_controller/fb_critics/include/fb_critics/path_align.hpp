@@ -31,8 +31,8 @@
  *  ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
  *  POSSIBILITY OF SUCH DAMAGE.
  */
-#ifndef DWB_CRITICS__PATH_ALIGN_HPP_
-#define DWB_CRITICS__PATH_ALIGN_HPP_
+#ifndef FB_CRITICS__PATH_ALIGN_HPP_
+#define FB_CRITICS__PATH_ALIGN_HPP_
 
 #include <vector>
 #include <string>
@@ -71,4 +71,4 @@ protected:
 };
 
 }  // namespace fb_critics
-#endif  // DWB_CRITICS__PATH_ALIGN_HPP_
+#endif  // FB_CRITICS__PATH_ALIGN_HPP_

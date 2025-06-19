@@ -32,8 +32,8 @@
  *  POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef DWB_CRITICS__BASE_OBSTACLE_HPP_
-#define DWB_CRITICS__BASE_OBSTACLE_HPP_
+#ifndef FB_CRITICS__BASE_OBSTACLE_HPP_
+#define FB_CRITICS__BASE_OBSTACLE_HPP_
 
 #include <string>
 #include <vector>
@@ -81,4 +81,4 @@ protected:
 };
 }  // namespace fb_critics
 
-#endif  // DWB_CRITICS__BASE_OBSTACLE_HPP_
+#endif  // FB_CRITICS__BASE_OBSTACLE_HPP_

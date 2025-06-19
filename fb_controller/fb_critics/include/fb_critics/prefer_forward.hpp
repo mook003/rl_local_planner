@@ -32,8 +32,8 @@
  *  POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef DWB_CRITICS__PREFER_FORWARD_HPP_
-#define DWB_CRITICS__PREFER_FORWARD_HPP_
+#ifndef FB_CRITICS__PREFER_FORWARD_HPP_
+#define FB_CRITICS__PREFER_FORWARD_HPP_
 
 #include <string>
 #include "fb_core/trajectory_critic.hpp"
@@ -63,4 +63,4 @@ private:
 };
 
 }  // namespace fb_critics
-#endif  // DWB_CRITICS__PREFER_FORWARD_HPP_
+#endif  // FB_CRITICS__PREFER_FORWARD_HPP_

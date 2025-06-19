@@ -54,7 +54,7 @@ using nav2_util::declare_parameter_if_not_declared;
 namespace fb_core
 {
 
-DWBPublisher::DWBPublisher(
+FBPublisher::FBPublisher(
   const rclcpp_lifecycle::LifecycleNode::WeakPtr & parent,
   const std::string & plugin_name)
 : node_(parent),
@@ -65,7 +65,7 @@ DWBPublisher::DWBPublisher(
 }
 
 nav2_util::CallbackReturn
-DWBPublisher::on_configure()
+FBPublisher::on_configure()
 {
   auto node = node_.lock();
   if (!node) {
@@ -116,7 +116,7 @@ DWBPublisher::on_configure()
 }
 
 nav2_util::CallbackReturn
-DWBPublisher::on_activate()
+FBPublisher::on_activate()
 {
   eval_pub_->on_activate();
   global_pub_->on_activate();
@@ -129,7 +129,7 @@ DWBPublisher::on_activate()
 }
 
 nav2_util::CallbackReturn
-DWBPublisher::on_deactivate()
+FBPublisher::on_deactivate()
 {
   eval_pub_->on_deactivate();
   global_pub_->on_deactivate();
@@ -142,7 +142,7 @@ DWBPublisher::on_deactivate()
 }
 
 nav2_util::CallbackReturn
-DWBPublisher::on_cleanup()
+FBPublisher::on_cleanup()
 {
   eval_pub_.reset();
   global_pub_.reset();
@@ -155,7 +155,7 @@ DWBPublisher::on_cleanup()
 }
 
 void
-DWBPublisher::publishEvaluation(std::shared_ptr<fb_msgs::msg::LocalPlanEvaluation> results)
+FBPublisher::publishEvaluation(std::shared_ptr<fb_msgs::msg::LocalPlanEvaluation> results)
 {
   if (results) {
     if (publish_evaluation_ && eval_pub_->get_subscription_count() > 0) {
@@ -167,7 +167,7 @@ DWBPublisher::publishEvaluation(std::shared_ptr<fb_msgs::msg::LocalPlanEvaluatio
 }
 
 void
-DWBPublisher::publishTrajectories(const fb_msgs::msg::LocalPlanEvaluation & results)
+FBPublisher::publishTrajectories(const fb_msgs::msg::LocalPlanEvaluation & results)
 {
   if (marker_pub_->get_subscription_count() < 1) {return;}
 
@@ -231,7 +231,7 @@ DWBPublisher::publishTrajectories(const fb_msgs::msg::LocalPlanEvaluation & resu
 }
 
 void
-DWBPublisher::publishLocalPlan(
+FBPublisher::publishLocalPlan(
   const std_msgs::msg::Header & header,
   const fb_msgs::msg::Trajectory2D & traj)
 {
@@ -249,7 +249,7 @@ DWBPublisher::publishLocalPlan(
 }
 
 void
-DWBPublisher::publishCostGrid(
+FBPublisher::publishCostGrid(
   const std::shared_ptr<nav2_costmap_2d::Costmap2DROS> costmap_ros,
   const std::vector<TrajectoryCritic::Ptr> critics)
 {
@@ -338,25 +338,25 @@ DWBPublisher::publishCostGrid(
 }
 
 void
-DWBPublisher::publishGlobalPlan(const nav_2d_msgs::msg::Path2D plan)
+FBPublisher::publishGlobalPlan(const nav_2d_msgs::msg::Path2D plan)
 {
   publishGenericPlan(plan, *global_pub_, publish_global_plan_);
 }
 
 void
-DWBPublisher::publishTransformedPlan(const nav_2d_msgs::msg::Path2D plan)
+FBPublisher::publishTransformedPlan(const nav_2d_msgs::msg::Path2D plan)
 {
   publishGenericPlan(plan, *transformed_pub_, publish_transformed_);
 }
 
 void
-DWBPublisher::publishLocalPlan(const nav_2d_msgs::msg::Path2D plan)
+FBPublisher::publishLocalPlan(const nav_2d_msgs::msg::Path2D plan)
 {
   publishGenericPlan(plan, *local_pub_, publish_local_plan_);
 }
 
 void
-DWBPublisher::publishGenericPlan(
+FBPublisher::publishGenericPlan(
   const nav_2d_msgs::msg::Path2D plan,
   rclcpp::Publisher<nav_msgs::msg::Path> & pub, bool flag)
 {

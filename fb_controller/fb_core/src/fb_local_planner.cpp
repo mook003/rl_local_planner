@@ -38,7 +38,7 @@
 #include <utility>
 #include <vector>
 
-#include "fb_core/dwb_local_planner.hpp"
+#include "fb_core/fb_local_planner.hpp"
 #include "fb_core/exceptions.hpp"
 #include "fb_core/illegal_trajectory_tracker.hpp"
 #include "fb_msgs/msg/critic_score.hpp"
@@ -59,13 +59,13 @@ using nav2_util::geometry_utils::euclidean_distance;
 namespace fb_core
 {
 
-DWBLocalPlanner::DWBLocalPlanner()
+FBLocalPlanner::FBLocalPlanner()
 : traj_gen_loader_("fb_core", "fb_core::TrajectoryGenerator"),
   critic_loader_("fb_core", "fb_core::TrajectoryCritic")
 {
 }
 
-void DWBLocalPlanner::configure(
+void FBLocalPlanner::configure(
   const rclcpp_lifecycle::LifecycleNode::WeakPtr & parent,
   std::string name, std::shared_ptr<tf2_ros::Buffer> tf,
   std::shared_ptr<nav2_costmap_2d::Costmap2DROS> costmap_ros)
@@ -77,67 +77,67 @@ void DWBLocalPlanner::configure(
   clock_ = node->get_clock();
   costmap_ros_ = costmap_ros;
   tf_ = tf;
-  dwb_plugin_name_ = name;
+  fb_plugin_name_ = name;
   declare_parameter_if_not_declared(
-    node, dwb_plugin_name_ + ".critics",
+    node, fb_plugin_name_ + ".critics",
     rclcpp::PARAMETER_STRING_ARRAY);
   declare_parameter_if_not_declared(
-    node, dwb_plugin_name_ + ".default_critic_namespaces",
+    node, fb_plugin_name_ + ".default_critic_namespaces",
     rclcpp::ParameterValue(std::vector<std::string>()));
   declare_parameter_if_not_declared(
-    node, dwb_plugin_name_ + ".prune_plan",
+    node, fb_plugin_name_ + ".prune_plan",
     rclcpp::ParameterValue(true));
   declare_parameter_if_not_declared(
-    node, dwb_plugin_name_ + ".prune_distance",
+    node, fb_plugin_name_ + ".prune_distance",
     rclcpp::ParameterValue(2.0));
   declare_parameter_if_not_declared(
-    node, dwb_plugin_name_ + ".forward_prune_distance",
+    node, fb_plugin_name_ + ".forward_prune_distance",
     rclcpp::ParameterValue(2.0));
   declare_parameter_if_not_declared(
-    node, dwb_plugin_name_ + ".debug_trajectory_details",
+    node, fb_plugin_name_ + ".debug_trajectory_details",
     rclcpp::ParameterValue(false));
   declare_parameter_if_not_declared(
-    node, dwb_plugin_name_ + ".trajectory_generator_name",
+    node, fb_plugin_name_ + ".trajectory_generator_name",
     rclcpp::ParameterValue(std::string("fb_plugins::StandardTrajectoryGenerator")));
   declare_parameter_if_not_declared(
-    node, dwb_plugin_name_ + ".transform_tolerance",
+    node, fb_plugin_name_ + ".transform_tolerance",
     rclcpp::ParameterValue(0.1));
   declare_parameter_if_not_declared(
-    node, dwb_plugin_name_ + ".shorten_transformed_plan",
+    node, fb_plugin_name_ + ".shorten_transformed_plan",
     rclcpp::ParameterValue(true));
   declare_parameter_if_not_declared(
-    node, dwb_plugin_name_ + ".short_circuit_trajectory_evaluation",
+    node, fb_plugin_name_ + ".short_circuit_trajectory_evaluation",
     rclcpp::ParameterValue(true));
 
   std::string traj_generator_name;
 
   double transform_tolerance;
-  node->get_parameter(dwb_plugin_name_ + ".transform_tolerance", transform_tolerance);
+  node->get_parameter(fb_plugin_name_ + ".transform_tolerance", transform_tolerance);
   transform_tolerance_ = rclcpp::Duration::from_seconds(transform_tolerance);
   RCLCPP_INFO(logger_, "Setting transform_tolerance to %f", transform_tolerance);
 
-  node->get_parameter(dwb_plugin_name_ + ".prune_plan", prune_plan_);
-  node->get_parameter(dwb_plugin_name_ + ".prune_distance", prune_distance_);
-  node->get_parameter(dwb_plugin_name_ + ".forward_prune_distance", forward_prune_distance_);
+  node->get_parameter(fb_plugin_name_ + ".prune_plan", prune_plan_);
+  node->get_parameter(fb_plugin_name_ + ".prune_distance", prune_distance_);
+  node->get_parameter(fb_plugin_name_ + ".forward_prune_distance", forward_prune_distance_);
   if (forward_prune_distance_ < 0.0) {
     RCLCPP_WARN(
       logger_, "Forward prune distance is negative, setting to max to search"
       " every point on path for the closest value.");
     forward_prune_distance_ = std::numeric_limits<double>::max();
   }
-  node->get_parameter(dwb_plugin_name_ + ".debug_trajectory_details", debug_trajectory_details_);
-  node->get_parameter(dwb_plugin_name_ + ".trajectory_generator_name", traj_generator_name);
+  node->get_parameter(fb_plugin_name_ + ".debug_trajectory_details", debug_trajectory_details_);
+  node->get_parameter(fb_plugin_name_ + ".trajectory_generator_name", traj_generator_name);
   node->get_parameter(
-    dwb_plugin_name_ + ".short_circuit_trajectory_evaluation",
+    fb_plugin_name_ + ".short_circuit_trajectory_evaluation",
     short_circuit_trajectory_evaluation_);
-  node->get_parameter(dwb_plugin_name_ + ".shorten_transformed_plan", shorten_transformed_plan_);
+  node->get_parameter(fb_plugin_name_ + ".shorten_transformed_plan", shorten_transformed_plan_);
 
-  pub_ = std::make_unique<DWBPublisher>(node, dwb_plugin_name_);
+  pub_ = std::make_unique<FBPublisher>(node, fb_plugin_name_);
   pub_->on_configure();
 
   traj_generator_ = traj_gen_loader_.createUniqueInstance(traj_generator_name);
 
-  traj_generator_->initialize(node, dwb_plugin_name_);
+  traj_generator_->initialize(node, fb_plugin_name_);
 
   try {
     loadCritics();
@@ -150,19 +150,19 @@ void DWBLocalPlanner::configure(
 }
 
 void
-DWBLocalPlanner::activate()
+FBLocalPlanner::activate()
 {
   pub_->on_activate();
 }
 
 void
-DWBLocalPlanner::deactivate()
+FBLocalPlanner::deactivate()
 {
   pub_->on_deactivate();
 }
 
 void
-DWBLocalPlanner::cleanup()
+FBLocalPlanner::cleanup()
 {
   pub_->on_cleanup();
 
@@ -170,7 +170,7 @@ DWBLocalPlanner::cleanup()
 }
 
 std::string
-DWBLocalPlanner::resolveCriticClassName(std::string base_name)
+FBLocalPlanner::resolveCriticClassName(std::string base_name)
 {
   if (base_name.find("Critic") == std::string::npos) {
     base_name = base_name + "Critic";
@@ -188,32 +188,32 @@ DWBLocalPlanner::resolveCriticClassName(std::string base_name)
 }
 
 void
-DWBLocalPlanner::loadCritics()
+FBLocalPlanner::loadCritics()
 {
   auto node = node_.lock();
   if (!node) {
     throw std::runtime_error{"Failed to lock node"};
   }
 
-  node->get_parameter(dwb_plugin_name_ + ".default_critic_namespaces", default_critic_namespaces_);
+  node->get_parameter(fb_plugin_name_ + ".default_critic_namespaces", default_critic_namespaces_);
   if (default_critic_namespaces_.empty()) {
     default_critic_namespaces_.emplace_back("fb_critics");
   }
 
   std::vector<std::string> critic_names;
-  if (!node->get_parameter(dwb_plugin_name_ + ".critics", critic_names)) {
-    throw std::runtime_error("No critics defined for " + dwb_plugin_name_);
+  if (!node->get_parameter(fb_plugin_name_ + ".critics", critic_names)) {
+    throw std::runtime_error("No critics defined for " + fb_plugin_name_);
   }
 
-  node->get_parameter(dwb_plugin_name_ + ".critics", critic_names);
+  node->get_parameter(fb_plugin_name_ + ".critics", critic_names);
   for (unsigned int i = 0; i < critic_names.size(); i++) {
     std::string critic_plugin_name = critic_names[i];
     std::string plugin_class;
 
     declare_parameter_if_not_declared(
-      node, dwb_plugin_name_ + "." + critic_plugin_name + ".class",
+      node, fb_plugin_name_ + "." + critic_plugin_name + ".class",
       rclcpp::ParameterValue(critic_plugin_name));
-    node->get_parameter(dwb_plugin_name_ + "." + critic_plugin_name + ".class", plugin_class);
+    node->get_parameter(fb_plugin_name_ + "." + critic_plugin_name + ".class", plugin_class);
 
     plugin_class = resolveCriticClassName(plugin_class);
 
@@ -223,7 +223,7 @@ DWBLocalPlanner::loadCritics()
       "Using critic \"%s\" (%s)", critic_plugin_name.c_str(), plugin_class.c_str());
     critics_.push_back(plugin);
     try {
-      plugin->initialize(node, critic_plugin_name, dwb_plugin_name_, costmap_ros_);
+      plugin->initialize(node, critic_plugin_name, fb_plugin_name_, costmap_ros_);
     } catch (const std::exception & e) {
       RCLCPP_ERROR(logger_, "Couldn't initialize critic plugin!");
       throw nav2_core::ControllerException(
@@ -235,7 +235,7 @@ DWBLocalPlanner::loadCritics()
 }
 
 void
-DWBLocalPlanner::setPlan(const nav_msgs::msg::Path & path)
+FBLocalPlanner::setPlan(const nav_msgs::msg::Path & path)
 {
   auto path2d = nav_2d_utils::pathToPath2D(path);
   for (TrajectoryCritic::Ptr & critic : critics_) {
@@ -249,7 +249,7 @@ DWBLocalPlanner::setPlan(const nav_msgs::msg::Path & path)
 }
 
 geometry_msgs::msg::TwistStamped
-DWBLocalPlanner::computeVelocityCommands(
+FBLocalPlanner::computeVelocityCommands(
   const geometry_msgs::msg::PoseStamped & pose,
   const geometry_msgs::msg::Twist & velocity,
   nav2_core::GoalChecker * /*goal_checker*/)
@@ -283,7 +283,7 @@ DWBLocalPlanner::computeVelocityCommands(
 }
 
 void
-DWBLocalPlanner::prepareGlobalPlan(
+FBLocalPlanner::prepareGlobalPlan(
   const nav_2d_msgs::msg::Pose2DStamped & pose, nav_2d_msgs::msg::Path2D & transformed_plan,
   nav_2d_msgs::msg::Pose2DStamped & goal_pose, bool publish_plan)
 {
@@ -300,7 +300,7 @@ DWBLocalPlanner::prepareGlobalPlan(
 }
 
 nav_2d_msgs::msg::Twist2DStamped
-DWBLocalPlanner::computeVelocityCommands(
+FBLocalPlanner::computeVelocityCommands(
   const nav_2d_msgs::msg::Pose2DStamped & pose,
   const nav_2d_msgs::msg::Twist2D & velocity,
   std::shared_ptr<fb_msgs::msg::LocalPlanEvaluation> & results)
@@ -320,7 +320,7 @@ DWBLocalPlanner::computeVelocityCommands(
 
   for (TrajectoryCritic::Ptr & critic : critics_) {
     if (!critic->prepare(pose.pose, velocity, goal_pose.pose, transformed_plan)) {
-      RCLCPP_WARN(rclcpp::get_logger("DWBLocalPlanner"), "A scoring function failed to prepare");
+      RCLCPP_WARN(rclcpp::get_logger("FBLocalPlanner"), "A scoring function failed to prepare");
     }
   }
 
@@ -363,7 +363,7 @@ DWBLocalPlanner::computeVelocityCommands(
 }
 
 fb_msgs::msg::TrajectoryScore
-DWBLocalPlanner::coreScoringAlgorithm(
+FBLocalPlanner::coreScoringAlgorithm(
   const geometry_msgs::msg::Pose2D & pose,
   const nav_2d_msgs::msg::Twist2D velocity,
   std::shared_ptr<fb_msgs::msg::LocalPlanEvaluation> & results)
@@ -416,11 +416,11 @@ DWBLocalPlanner::coreScoringAlgorithm(
 
   if (best.total < 0) {
     if (debug_trajectory_details_) {
-      RCLCPP_ERROR(rclcpp::get_logger("DWBLocalPlanner"), "%s", tracker.getMessage().c_str());
+      RCLCPP_ERROR(rclcpp::get_logger("FBLocalPlanner"), "%s", tracker.getMessage().c_str());
       for (auto const & x : tracker.getPercentages()) {
         RCLCPP_ERROR(
           rclcpp::get_logger(
-            "DWBLocalPlanner"), "%.2f: %10s/%s", x.second,
+            "FBLocalPlanner"), "%.2f: %10s/%s", x.second,
           x.first.first.c_str(), x.first.second.c_str());
       }
     }
@@ -431,7 +431,7 @@ DWBLocalPlanner::coreScoringAlgorithm(
 }
 
 fb_msgs::msg::TrajectoryScore
-DWBLocalPlanner::scoreTrajectory(
+FBLocalPlanner::scoreTrajectory(
   const fb_msgs::msg::Trajectory2D & traj,
   double best_score)
 {
@@ -462,7 +462,7 @@ DWBLocalPlanner::scoreTrajectory(
 }
 
 nav_2d_msgs::msg::Path2D
-DWBLocalPlanner::transformGlobalPlan(
+FBLocalPlanner::transformGlobalPlan(
   const nav_2d_msgs::msg::Pose2DStamped & pose)
 {
   if (global_plan_.poses.empty()) {
@@ -569,5 +569,5 @@ DWBLocalPlanner::transformGlobalPlan(
 
 // Register this controller as a nav2_core plugin
 PLUGINLIB_EXPORT_CLASS(
-  fb_core::DWBLocalPlanner,
+  fb_core::FBLocalPlanner,
   nav2_core::Controller)

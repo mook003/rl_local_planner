@@ -32,8 +32,8 @@
  *  POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef DWB_CRITICS__OSCILLATION_HPP_
-#define DWB_CRITICS__OSCILLATION_HPP_
+#ifndef FB_CRITICS__OSCILLATION_HPP_
+#define FB_CRITICS__OSCILLATION_HPP_
 
 #include <vector>
 #include <string>
@@ -159,4 +159,4 @@ private:
 };
 
 }  // namespace fb_critics
-#endif  // DWB_CRITICS__OSCILLATION_HPP_
+#endif  // FB_CRITICS__OSCILLATION_HPP_

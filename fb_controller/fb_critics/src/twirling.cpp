@@ -44,7 +44,7 @@ void TwirlingCritic::onInit()
     throw std::runtime_error{"Failed to lock node"};
   }
   // Scale is set to 0 by default, so if it was not set otherwise, set to 0
-  node->get_parameter(dwb_plugin_name_ + "." + name_ + ".scale", scale_);
+  node->get_parameter(fb_plugin_name_ + "." + name_ + ".scale", scale_);
 }
 
 double TwirlingCritic::scoreTrajectory(const fb_msgs::msg::Trajectory2D & traj)

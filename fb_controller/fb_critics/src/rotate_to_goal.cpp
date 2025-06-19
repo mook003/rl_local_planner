@@ -60,18 +60,18 @@ void RotateToGoalCritic::onInit()
 
   xy_goal_tolerance_ = nav_2d_utils::searchAndGetParam(
     node,
-    dwb_plugin_name_ + ".xy_goal_tolerance", 0.25);
+    fb_plugin_name_ + ".xy_goal_tolerance", 0.25);
   xy_goal_tolerance_sq_ = xy_goal_tolerance_ * xy_goal_tolerance_;
   double stopped_xy_velocity = nav_2d_utils::searchAndGetParam(
     node,
-    dwb_plugin_name_ + ".trans_stopped_velocity", 0.25);
+    fb_plugin_name_ + ".trans_stopped_velocity", 0.25);
   stopped_xy_velocity_sq_ = stopped_xy_velocity * stopped_xy_velocity;
   slowing_factor_ = nav_2d_utils::searchAndGetParam(
     node,
-    dwb_plugin_name_ + "." + name_ + ".slowing_factor", 5.0);
+    fb_plugin_name_ + "." + name_ + ".slowing_factor", 5.0);
   lookahead_time_ = nav_2d_utils::searchAndGetParam(
     node,
-    dwb_plugin_name_ + "." + name_ + ".lookahead_time", -1.0);
+    fb_plugin_name_ + "." + name_ + ".lookahead_time", -1.0);
   reset();
 }
 

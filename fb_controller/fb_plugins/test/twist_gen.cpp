@@ -63,22 +63,22 @@ public:
 std::vector<rclcpp::Parameter> getDefaultKinematicParameters()
 {
   std::vector<rclcpp::Parameter> parameters;
-  parameters.push_back(rclcpp::Parameter("dwb.min_vel_x", 0.0));
-  parameters.push_back(rclcpp::Parameter("dwb.max_vel_x", 0.55));
-  parameters.push_back(rclcpp::Parameter("dwb.min_vel_y", -0.1));
-  parameters.push_back(rclcpp::Parameter("dwb.max_vel_y", 0.1));
-  parameters.push_back(rclcpp::Parameter("dwb.max_vel_theta", 1.0));
+  parameters.push_back(rclcpp::Parameter("fb.min_vel_x", 0.0));
+  parameters.push_back(rclcpp::Parameter("fb.max_vel_x", 0.55));
+  parameters.push_back(rclcpp::Parameter("fb.min_vel_y", -0.1));
+  parameters.push_back(rclcpp::Parameter("fb.max_vel_y", 0.1));
+  parameters.push_back(rclcpp::Parameter("fb.max_vel_theta", 1.0));
 
-  parameters.push_back(rclcpp::Parameter("dwb.acc_lim_x", 2.5));
-  parameters.push_back(rclcpp::Parameter("dwb.acc_lim_y", 2.5));
-  parameters.push_back(rclcpp::Parameter("dwb.acc_lim_theta", 3.2));
-  parameters.push_back(rclcpp::Parameter("dwb.decel_lim_x", -2.5));
-  parameters.push_back(rclcpp::Parameter("dwb.decel_lim_y", -2.5));
-  parameters.push_back(rclcpp::Parameter("dwb.decel_lim_theta", -3.2));
+  parameters.push_back(rclcpp::Parameter("fb.acc_lim_x", 2.5));
+  parameters.push_back(rclcpp::Parameter("fb.acc_lim_y", 2.5));
+  parameters.push_back(rclcpp::Parameter("fb.acc_lim_theta", 3.2));
+  parameters.push_back(rclcpp::Parameter("fb.decel_lim_x", -2.5));
+  parameters.push_back(rclcpp::Parameter("fb.decel_lim_y", -2.5));
+  parameters.push_back(rclcpp::Parameter("fb.decel_lim_theta", -3.2));
 
-  parameters.push_back(rclcpp::Parameter("dwb.min_speed_xy", 0.1));
-  parameters.push_back(rclcpp::Parameter("dwb.max_speed_xy", 0.55));
-  parameters.push_back(rclcpp::Parameter("dwb.min_speed_theta", 0.4));
+  parameters.push_back(rclcpp::Parameter("fb.min_speed_xy", 0.1));
+  parameters.push_back(rclcpp::Parameter("fb.max_speed_xy", 0.55));
+  parameters.push_back(rclcpp::Parameter("fb.min_speed_theta", 0.4));
 
   return parameters;
 }
@@ -147,7 +147,7 @@ TEST(VelocityIterator, standard_gen)
 {
   auto nh = makeTestNode("st_gen");
   StandardTrajectoryGenerator gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
   std::vector<nav_2d_msgs::msg::Twist2D> twists = gen.getTwists(zero);
   EXPECT_EQ(twists.size(), 1926u);
   checkLimits(twists, 0.0, 0.55, -0.1, 0.1, -1.0, 1.0, 0.55, 0.1, 0.4);
@@ -155,9 +155,9 @@ TEST(VelocityIterator, standard_gen)
 
 TEST(VelocityIterator, max_xy)
 {
-  auto nh = makeTestNode("max_xy", {rclcpp::Parameter("dwb.max_speed_xy", 1.0)});
+  auto nh = makeTestNode("max_xy", {rclcpp::Parameter("fb.max_speed_xy", 1.0)});
   StandardTrajectoryGenerator gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
 
   std::vector<nav_2d_msgs::msg::Twist2D> twists = gen.getTwists(zero);
   // Expect more twists since max_speed_xy is now beyond feasible limits
@@ -167,9 +167,9 @@ TEST(VelocityIterator, max_xy)
 
 TEST(VelocityIterator, min_xy)
 {
-  auto nh = makeTestNode("min_xy", {rclcpp::Parameter("dwb.min_speed_xy", -1.0)});
+  auto nh = makeTestNode("min_xy", {rclcpp::Parameter("fb.min_speed_xy", -1.0)});
   StandardTrajectoryGenerator gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
   std::vector<nav_2d_msgs::msg::Twist2D> twists = gen.getTwists(zero);
   // Expect even more since theres no min_speed_xy
   EXPECT_EQ(twists.size(), 2015u);
@@ -178,9 +178,9 @@ TEST(VelocityIterator, min_xy)
 
 TEST(VelocityIterator, min_theta)
 {
-  auto nh = makeTestNode("min_theta", {rclcpp::Parameter("dwb.min_speed_theta", -1.0)});
+  auto nh = makeTestNode("min_theta", {rclcpp::Parameter("fb.min_speed_theta", -1.0)});
   StandardTrajectoryGenerator gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
   std::vector<nav_2d_msgs::msg::Twist2D> twists = gen.getTwists(zero);
   // Expect even more since theres no min_speed_xy
   EXPECT_EQ(twists.size(), 2015u);
@@ -191,11 +191,11 @@ TEST(VelocityIterator, no_limits)
 {
   auto nh = makeTestNode(
     "no_limits", {
-    rclcpp::Parameter("dwb.max_speed_xy", -1.0),
-    rclcpp::Parameter("dwb.min_speed_xy", -1.0),
-    rclcpp::Parameter("dwb.min_speed_theta", -1.0)});
+    rclcpp::Parameter("fb.max_speed_xy", -1.0),
+    rclcpp::Parameter("fb.min_speed_xy", -1.0),
+    rclcpp::Parameter("fb.min_speed_theta", -1.0)});
   StandardTrajectoryGenerator gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
   std::vector<nav_2d_msgs::msg::Twist2D> twists = gen.getTwists(zero);
   // vx_samples * vtheta_samples * vy_samples + added zero theta samples - (0,0,0)
   EXPECT_EQ(twists.size(), 20u * 20u * 5u + 100u - 1u);
@@ -207,14 +207,14 @@ TEST(VelocityIterator, no_limits_samples)
   const int x_samples = 10, y_samples = 3, theta_samples = 5;
   auto nh = makeTestNode(
     "no_limits_samples", {
-    rclcpp::Parameter("dwb.max_speed_xy", -1.0),
-    rclcpp::Parameter("dwb.min_speed_xy", -1.0),
-    rclcpp::Parameter("dwb.min_speed_theta", -1.0),
-    rclcpp::Parameter("dwb.vx_samples", x_samples),
-    rclcpp::Parameter("dwb.vy_samples", y_samples),
-    rclcpp::Parameter("dwb.vtheta_samples", theta_samples)});
+    rclcpp::Parameter("fb.max_speed_xy", -1.0),
+    rclcpp::Parameter("fb.min_speed_xy", -1.0),
+    rclcpp::Parameter("fb.min_speed_theta", -1.0),
+    rclcpp::Parameter("fb.vx_samples", x_samples),
+    rclcpp::Parameter("fb.vy_samples", y_samples),
+    rclcpp::Parameter("fb.vtheta_samples", theta_samples)});
   StandardTrajectoryGenerator gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
   std::vector<nav_2d_msgs::msg::Twist2D> twists = gen.getTwists(zero);
   EXPECT_EQ(twists.size(), static_cast<unsigned>(x_samples * y_samples * theta_samples - 1));
   checkLimits(twists, 0.0, 0.55, -0.1, 0.1, -1.0, 1.0, hypot(0.55, 0.1), 0.0, 0.0);
@@ -222,9 +222,9 @@ TEST(VelocityIterator, no_limits_samples)
 
 TEST(VelocityIterator, dwa_gen)
 {
-  auto nh = makeTestNode("dwa_gen", {rclcpp::Parameter("dwb.min_speed_theta", -1.0)});
+  auto nh = makeTestNode("dwa_gen", {rclcpp::Parameter("fb.min_speed_theta", -1.0)});
   fb_plugins::LimitedAccelGenerator gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
   std::vector<nav_2d_msgs::msg::Twist2D> twists = gen.getTwists(zero);
   // Same as no-limits since everything is within our velocity limits
   EXPECT_EQ(twists.size(), 20u * 20u * 5u + 100u - 1u);
@@ -236,7 +236,7 @@ TEST(VelocityIterator, dwa_gen_zero_frequency)
   auto nh = makeTestNode("dwa_gen");
   nh->declare_parameter("controller_frequency", 0.0);
   LimitedAccelGeneratorTest gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
   // Default value should be 0.05
   EXPECT_EQ(gen.getAccelerationTime(), 0.05);
 }
@@ -246,7 +246,7 @@ TEST(VelocityIterator, dwa_gen_one_frequency)
   auto nh = makeTestNode("dwa_gen");
   nh->declare_parameter("controller_frequency", 1.0);
   LimitedAccelGeneratorTest gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
   EXPECT_EQ(gen.getAccelerationTime(), 1.0);
 }
 
@@ -255,7 +255,7 @@ TEST(VelocityIterator, dwa_gen_ten_frequency)
   auto nh = makeTestNode("dwa_gen");
   nh->declare_parameter("controller_frequency", 10.0);
   LimitedAccelGeneratorTest gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
   EXPECT_EQ(gen.getAccelerationTime(), 0.1);
 }
 
@@ -264,7 +264,7 @@ TEST(VelocityIterator, dwa_gen_fifty_frequency)
   auto nh = makeTestNode("dwa_gen");
   nh->declare_parameter("controller_frequency", 50.0);
   LimitedAccelGeneratorTest gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
   EXPECT_EQ(gen.getAccelerationTime(), 0.02);
 }
 
@@ -273,15 +273,15 @@ TEST(VelocityIterator, dwa_gen_hundred_frequency)
   auto nh = makeTestNode("dwa_gen");
   nh->declare_parameter("controller_frequency", 100.0);
   LimitedAccelGeneratorTest gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
   EXPECT_EQ(gen.getAccelerationTime(), 0.01);
 }
 
 TEST(VelocityIterator, nonzero)
 {
-  auto nh = makeTestNode("nonzero", {rclcpp::Parameter("dwb.min_speed_theta", -1.0)});
+  auto nh = makeTestNode("nonzero", {rclcpp::Parameter("fb.min_speed_theta", -1.0)});
   fb_plugins::LimitedAccelGenerator gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
   nav_2d_msgs::msg::Twist2D initial;
   initial.x = 0.1;
   initial.y = -0.08;
@@ -329,9 +329,9 @@ const double DEFAULT_SIM_TIME = 1.7;
 
 TEST(TrajectoryGenerator, basic)
 {
-  auto nh = makeTestNode("basic", {rclcpp::Parameter("dwb.linear_granularity", 0.5)});
+  auto nh = makeTestNode("basic", {rclcpp::Parameter("fb.linear_granularity", 0.5)});
   StandardTrajectoryGenerator gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
   fb_msgs::msg::Trajectory2D res = gen.generateTrajectory(origin, forward, forward);
   matchTwist(res.velocity, forward);
   EXPECT_DOUBLE_EQ(durationToSec(res.time_offsets.back()), DEFAULT_SIM_TIME);
@@ -347,10 +347,10 @@ TEST(TrajectoryGenerator, basic_no_last_point)
 {
   auto nh = makeTestNode(
     "basic_no_last_point", {
-    rclcpp::Parameter("dwb.include_last_point", false),
-    rclcpp::Parameter("dwb.linear_granularity", 0.5)});
+    rclcpp::Parameter("fb.include_last_point", false),
+    rclcpp::Parameter("fb.linear_granularity", 0.5)});
   StandardTrajectoryGenerator gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
   fb_msgs::msg::Trajectory2D res = gen.generateTrajectory(origin, forward, forward);
   matchTwist(res.velocity, forward);
   EXPECT_DOUBLE_EQ(durationToSec(res.time_offsets.back()), DEFAULT_SIM_TIME / 2);
@@ -364,9 +364,9 @@ TEST(TrajectoryGenerator, basic_no_last_point)
 
 TEST(TrajectoryGenerator, too_slow)
 {
-  auto nh = makeTestNode("too_slow", {rclcpp::Parameter("dwb.linear_granularity", 0.5)});
+  auto nh = makeTestNode("too_slow", {rclcpp::Parameter("fb.linear_granularity", 0.5)});
   StandardTrajectoryGenerator gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
   nav_2d_msgs::msg::Twist2D cmd;
   cmd.x = 0.2;
   fb_msgs::msg::Trajectory2D res = gen.generateTrajectory(origin, cmd, cmd);
@@ -381,9 +381,9 @@ TEST(TrajectoryGenerator, too_slow)
 
 TEST(TrajectoryGenerator, holonomic)
 {
-  auto nh = makeTestNode("holonomic", {rclcpp::Parameter("dwb.linear_granularity", 0.5)});
+  auto nh = makeTestNode("holonomic", {rclcpp::Parameter("fb.linear_granularity", 0.5)});
   StandardTrajectoryGenerator gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
   nav_2d_msgs::msg::Twist2D cmd;
   cmd.x = 0.3;
   cmd.y = 0.2;
@@ -402,10 +402,10 @@ TEST(TrajectoryGenerator, twisty)
 {
   auto nh = makeTestNode(
     "twisty", {
-    rclcpp::Parameter("dwb.linear_granularity", 0.5),
-    rclcpp::Parameter("dwb.angular_granularity", 0.025)});
+    rclcpp::Parameter("fb.linear_granularity", 0.5),
+    rclcpp::Parameter("fb.angular_granularity", 0.025)});
   StandardTrajectoryGenerator gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
   nav_2d_msgs::msg::Twist2D cmd;
   cmd.x = 0.3;
   cmd.y = -0.2;
@@ -428,10 +428,10 @@ TEST(TrajectoryGenerator, sim_time)
   const double sim_time = 2.5;
   auto nh = makeTestNode(
     "sim_time", {
-    rclcpp::Parameter("dwb.sim_time", sim_time),
-    rclcpp::Parameter("dwb.linear_granularity", 0.5)});
+    rclcpp::Parameter("fb.sim_time", sim_time),
+    rclcpp::Parameter("fb.linear_granularity", 0.5)});
   StandardTrajectoryGenerator gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
   fb_msgs::msg::Trajectory2D res = gen.generateTrajectory(origin, forward, forward);
   matchTwist(res.velocity, forward);
   EXPECT_DOUBLE_EQ(durationToSec(res.time_offsets.back()), sim_time);
@@ -447,13 +447,13 @@ TEST(TrajectoryGenerator, accel)
 {
   auto nh = makeTestNode(
     "accel", {
-    rclcpp::Parameter("dwb.sim_time", 5.0),
-    rclcpp::Parameter("dwb.discretize_by_time", true),
-    rclcpp::Parameter("dwb.time_granularity", 1.0),
-    rclcpp::Parameter("dwb.acc_lim_x", 0.1),
-    rclcpp::Parameter("dwb.min_speed_xy", -1.0)});
+    rclcpp::Parameter("fb.sim_time", 5.0),
+    rclcpp::Parameter("fb.discretize_by_time", true),
+    rclcpp::Parameter("fb.time_granularity", 1.0),
+    rclcpp::Parameter("fb.acc_lim_x", 0.1),
+    rclcpp::Parameter("fb.min_speed_xy", -1.0)});
   StandardTrajectoryGenerator gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
 
   fb_msgs::msg::Trajectory2D res = gen.generateTrajectory(origin, zero, forward);
   matchTwist(res.velocity, forward);
@@ -471,14 +471,14 @@ TEST(TrajectoryGenerator, dwa)
 {
   auto nh = makeTestNode(
     "dwa", {
-    rclcpp::Parameter("dwb.sim_period", 1.0),
-    rclcpp::Parameter("dwb.sim_time", 5.0),
-    rclcpp::Parameter("dwb.discretize_by_time", true),
-    rclcpp::Parameter("dwb.time_granularity", 1.0),
-    rclcpp::Parameter("dwb.acc_lim_x", 0.1),
-    rclcpp::Parameter("dwb.min_speed_xy", -1.0)});
+    rclcpp::Parameter("fb.sim_period", 1.0),
+    rclcpp::Parameter("fb.sim_time", 5.0),
+    rclcpp::Parameter("fb.discretize_by_time", true),
+    rclcpp::Parameter("fb.time_granularity", 1.0),
+    rclcpp::Parameter("fb.acc_lim_x", 0.1),
+    rclcpp::Parameter("fb.min_speed_xy", -1.0)});
   fb_plugins::LimitedAccelGenerator gen;
-  gen.initialize(nh, "dwb");
+  gen.initialize(nh, "fb");
 
   fb_msgs::msg::Trajectory2D res = gen.generateTrajectory(origin, zero, forward);
   matchTwist(res.velocity, forward);
